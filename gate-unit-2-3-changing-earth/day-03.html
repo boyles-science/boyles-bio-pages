@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 2.3 Day 3, self-paced: Three case files</title><style>
+:root{--bg:#f7f4ec;--ink:#1d2433;--blue:#2457c5;--muted:#5b6475;--gold:#fde9a8;--line:#e2dccb;--ok:#1f8a4c;--okbg:#e8f6ee;--no:#a33a1f;--nobg:#fdeee9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.5}
+header{background:#fff;border-top:10px solid var(--blue);border-bottom:2px solid var(--line);padding:18px 20px 14px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.kick{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px}
+h2{font-size:24px;margin:0 0 8px;line-height:1.2}
+.goal{background:#eef2fb;border-radius:10px;padding:10px 14px;margin:10px 0}
+.how{border:2px solid var(--blue);border-radius:10px;background:#fff;padding:12px 16px;margin:16px 0}
+.how h2{font-size:20px;color:var(--blue)}
+.how ol{margin:6px 0 0;padding-left:24px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line);padding:6px 16px;font-size:15px;color:var(--muted)}
+.bar div{max-width:820px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.track{flex:1;height:10px;background:#e8e3d3;border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);transition:width .3s}
+section.chunk{display:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+section.chunk.on{display:block}
+.nb{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:6px}
+.iftime{border-style:dashed}
+.write{border:3px dashed var(--blue);border-radius:12px;padding:8px 16px;margin:12px 0;background:#fbfcff}
+.write b.t{color:var(--blue)}
+.write ul{margin:6px 0;padding-left:24px}
+.try{display:inline-block;border:3px solid var(--ink);border-radius:8px;padding:0 10px;font-weight:800;font-size:16px;margin:6px 0}
+table{border-collapse:collapse;margin:8px 0;font-size:17px;display:block;overflow-x:auto}
+th,td{border:2px solid var(--line);padding:4px 10px;text-align:left}th{background:#eef2fb}
+.q{margin:14px 0 6px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #b9c3dc;border-radius:10px;padding:10px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}.fb.no{background:var(--nobg);border-left:6px solid var(--no)}
+button.go,button.sm{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 4px 0}
+button.go:disabled{background:#aab4cc;cursor:not-allowed}
+button.sm{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.reveal{display:none;border-left:8px solid var(--ok);background:var(--okbg);border-radius:8px;padding:8px 14px;margin:10px 0}
+.reveal.show{display:block}
+.reveal ul{margin:4px 0;padding-left:22px}
+.stuck{font-size:16px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.bank{background:#f4f1e6;border-radius:8px;padding:6px 12px;font-size:17px;margin:8px 0}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+.card{border:6px solid var(--blue);border-radius:16px;padding:18px;text-align:center;margin:12px 0;background:#fff}
+.card .big{font-size:34px;font-weight:800;line-height:1.2}
+.card.g{border-color:var(--ok);background:var(--okbg)}.card.y{border-color:#c8940a;background:#fff6dc}.card.r{border-color:var(--no);background:var(--nobg)}
+.rate button{display:block;width:100%;margin:8px 0}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:520px){body{font-size:18px}h1{font-size:25px}section.chunk{padding:12px 12px}}
+@media print{.bar,button.go,button.sm{display:none}section.chunk{display:block!important;break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="kick">Living Earth GATE · Unit 2.3 Changing Earth, Changing Life · Day 3 · Work at your own pace</div><h1>Three case files</h1>
+<div class="goal"><b>Today's goal:</b> I can explain how events in Earth's history changed life, and how life in turn changed Earth.</div>
+<div><b>Science practice:</b> Engaging in argument from evidence &nbsp; <b>Crosscutting concept:</b> Stability and change</div></div></header>
+<div class="bar"><div><span id="lab"></span><span class="track"><span class="fill" id="fill"></span></span></div></div>
+<main class="wrap">
+<div class="how"><h2>How this page works</h2><ol>
+<li>You work on your own today. Your teacher is helping students one at a time.</li>
+<li>Each part opens after the one before it. Read the part, then write in your notebook.</li>
+<li>"Write this" boxes are what you copy into your notebook. Your notebook pages are the same order as this page.</li>
+<li>"Try first" means write your own answer before you look at the check.</li>
+<li>A "Check" gives feedback right away. If you choose a wrong answer, read why, and try again.</li></ol>
+
+<p><b>Suggested pacing:</b> Reading about 15 minutes. Case files about 8 minutes each. Compare and summary about 8 minutes.</p></div>
+<section class="chunk">
+<span class="nb">Notebook: Part 1</span><h2>Textbook reading</h2>
+<p>Read Lesson 8.3, Earth and Life Evolve Together. Use your own words to answer the three questions in your notebook.</p>
+<div class="write-task"><div class="try">Try first</div> Answer questions 1, 2, and 3 in your notebook.
+<button class="sm wrote" data-target="r0">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r0"><b>Check.</b> 1: names one specific event and what changed for life. 2: names one specific change to the atmosphere or Earth's surface made by life. 3: says that Earth and life each change the other over time. Fix any answer that is only a copied sentence.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 2</span><h2>Case file 1: Oxygen</h2>
+<p>Fill the chain in your notebook. Use the observations from Day 2 as evidence.</p>
+<div class="check"><div class="q">Check: Which link comes first in the oxygen story?</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. Life changed Earth first.">Photosynthetic microbes released oxygen</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Animals came later, after oxygen built up.">Animals appeared</button>
+<button class="opt" data-ok="0" data-fb="Not quite. The iron could rust only after oxygen was present.">Iron rusted in the ocean</button>
+</div><div class="fb"></div></div>
+<div class="write-task"><div class="try">Try first</div> Fill all three links and the evidence for each.
+<button class="sm wrote" data-target="r1">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r1"><b>Check.</b> Life changed Earth: photosynthetic microbes released oxygen (evidence: stromatolites). Earth changed again: oxygen built up in oceans and air, iron rusted (banded iron formations, rusty red layers on land). Earth changed life: more oxygen made animal life possible (animal fossils in younger rocks).</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 3</span><h2>Case file 2: Soil and land plants</h2>
+<p>Bare rock has no soil. Lichens and microbes grow on rock. They give off acids that help break it down. Their remains add organic matter.</p>
+<p>Fine rock pieces and organic matter together make soil. Land plants need soil to root and to hold water. Plant roots then break rock apart and add more organic matter.</p>
+<div class="write-task"><div class="try">Try first</div> Fill the three links in your notebook.
+<button class="sm wrote" data-target="r2">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r2"><b>Check.</b> Life changed Earth: lichens and microbes break down rock and add organic matter, so soil forms. Earth changed life: soil lets land plants root and get water. Life changed Earth again: roots break rock apart and add more organic matter, so more soil forms.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 4</span><h2>Case file 3: Coral reefs</h2>
+<p>Corals are animals. Many build hard skeletons of limestone. Over time the skeletons pile up into a reef.</p>
+<p>A reef slows waves. Calm water behind a reef lets sand settle and sea grass grow. Fish and many other animals use reefs for shelter and food. Waves break reef pieces into sand.</p>
+<div class="write-task"><div class="try">Try first</div> Fill the three links in your notebook.
+<button class="sm wrote" data-target="r3">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r3"><b>Check.</b> Life changed Earth: corals build a limestone reef. Earth changed life: the reef is a new habitat and makes calm water, so more kinds of animals and sea grass can live there. Life changed Earth again: broken reef pieces become sand that builds up the shore and seafloor.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 5</span><h2>Compare the cases</h2>
+<p>Look at all three chains.</p>
+<div class="write-task"><div class="try">Try first</div> What do all three cases have in common?
+<button class="sm wrote" data-target="r4">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r4"><b>Check.</b> In every case life changed Earth, and then the changed Earth affected life. The change goes both ways.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Summary</span><h2>Today in one sentence</h2>
+<p>Check: does your summary name the key idea and one piece of evidence?</p>
+<div class="write"><b class="t">Write this:</b> Write today's summary in your own words.</div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk"><span class="nb">Checkpoint</span><h2>Show your teacher where you are</h2>
+<p>Look at your notebook. Is every box for today filled in? Choose the sentence that fits you best.</p>
+<div class="rate">
+<button class="sm" data-c="g" data-t="I got it. My notebook is complete.">I got it. My notebook is complete.</button>
+<button class="sm" data-c="y" data-t="I mostly got it. I have a question.">I mostly got it. I have a question.</button>
+<button class="sm" data-c="r" data-t="I am stuck. I need help.">I am stuck. I need help.</button></div>
+<div class="card" id="card" style="display:none"><div class="big"></div><p class="sub"></p></div>
+<p><b>Exit ticket</b> (notebook page 14, Day 2 box): Name one way life changed Earth in one of the three case files.</p>
+<p>Then turn in today's notebook pages on Canvas. Nothing you chose on this page is saved or sent anywhere.</p></section>
+</main><footer>Unit 2.3 Changing Earth, Changing Life · Day 3</footer>
+<script>
+(function(){
+var chunks=[].slice.call(document.querySelectorAll('section.chunk')),cur=0,firstTry=0,total=0,fill=document.getElementById('fill'),lab=document.getElementById('lab');
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function progress(){var done=chunks.filter(function(c){return c.dataset.done==='1';}).length;fill.style.width=(100*done/chunks.length)+'%';lab.textContent='Part '+Math.min(cur+1,chunks.length)+' of '+chunks.length;}
+function open(n){cur=n;chunks[n].classList.add('on');progress();setTimeout(function(){chunks[n].scrollIntoView({behavior:'smooth',block:'start'});},50);}
+function finish(c){c.dataset.done='1';var b=c.querySelector('.go');if(b){b.disabled=false;}}
+chunks.forEach(function(c,idx){
+  var go=c.querySelector('.go'),need=0;
+  c.querySelectorAll('.check').forEach(function(q){
+    need++;total++;var tries=0;var box=q;var opts=[].slice.call(q.querySelectorAll('.opt'));
+    var holder=q.querySelector('.opts');shuffle(opts).forEach(function(o){holder.appendChild(o);});
+    opts.forEach(function(o){o.addEventListener('click',function(){
+      if(q.dataset.solved==='1')return;tries++;
+      var fb=q.querySelector('.fb');fb.className='fb show '+(o.dataset.ok==='1'?'ok':'no');fb.innerHTML=o.dataset.fb;
+      if(o.dataset.ok==='1'){o.classList.add('right');q.dataset.solved='1';if(tries===1)firstTry++;
+        if(c.querySelectorAll('.check[data-solved="1"]').length===c.querySelectorAll('.check').length&&(!c.querySelector('.write-task')||c.dataset.wrote==='1'))go.disabled=false;}
+      else{o.classList.add('wrong');o.disabled=true;}
+    });});
+  });
+  c.querySelectorAll('.wrote').forEach(function(b){b.addEventListener('click',function(){
+    var r=document.getElementById(b.dataset.target);r.classList.add('show');b.style.display='none';c.dataset.wrote='1';
+    if(c.querySelectorAll('.check[data-solved="1"]').length===c.querySelectorAll('.check').length)go.disabled=false;
+  });});
+  if(go){var locked=c.querySelectorAll('.check').length>0||c.querySelectorAll('.wrote').length>0;go.disabled=locked;
+    go.addEventListener('click',function(){c.dataset.done='1';go.style.display='none';
+      if(idx+1<chunks.length)open(idx+1);progress();});}
+});
+document.querySelectorAll('.rate button').forEach(function(b){b.addEventListener('click',function(){
+  var card=document.getElementById('card');card.className='card '+b.dataset.c;
+  card.querySelector('.big').textContent=b.dataset.t;
+  card.querySelector('.sub').textContent='Checks right on the first try: '+firstTry+' of '+total+'. Show this screen to your teacher.';
+  card.style.display='block';});});
+open(0);
+})();
+</script></body></html>

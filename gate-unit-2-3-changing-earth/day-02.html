@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 2.3 Day 2, self-paced: A two-way street</title><style>
+:root{--bg:#f7f4ec;--ink:#1d2433;--blue:#2457c5;--muted:#5b6475;--gold:#fde9a8;--line:#e2dccb;--ok:#1f8a4c;--okbg:#e8f6ee;--no:#a33a1f;--nobg:#fdeee9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.5}
+header{background:#fff;border-top:10px solid var(--blue);border-bottom:2px solid var(--line);padding:18px 20px 14px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.kick{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px}
+h2{font-size:24px;margin:0 0 8px;line-height:1.2}
+.goal{background:#eef2fb;border-radius:10px;padding:10px 14px;margin:10px 0}
+.how{border:2px solid var(--blue);border-radius:10px;background:#fff;padding:12px 16px;margin:16px 0}
+.how h2{font-size:20px;color:var(--blue)}
+.how ol{margin:6px 0 0;padding-left:24px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line);padding:6px 16px;font-size:15px;color:var(--muted)}
+.bar div{max-width:820px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.track{flex:1;height:10px;background:#e8e3d3;border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);transition:width .3s}
+section.chunk{display:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+section.chunk.on{display:block}
+.nb{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:6px}
+.iftime{border-style:dashed}
+.write{border:3px dashed var(--blue);border-radius:12px;padding:8px 16px;margin:12px 0;background:#fbfcff}
+.write b.t{color:var(--blue)}
+.write ul{margin:6px 0;padding-left:24px}
+.try{display:inline-block;border:3px solid var(--ink);border-radius:8px;padding:0 10px;font-weight:800;font-size:16px;margin:6px 0}
+table{border-collapse:collapse;margin:8px 0;font-size:17px;display:block;overflow-x:auto}
+th,td{border:2px solid var(--line);padding:4px 10px;text-align:left}th{background:#eef2fb}
+.q{margin:14px 0 6px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #b9c3dc;border-radius:10px;padding:10px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}.fb.no{background:var(--nobg);border-left:6px solid var(--no)}
+button.go,button.sm{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 4px 0}
+button.go:disabled{background:#aab4cc;cursor:not-allowed}
+button.sm{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.reveal{display:none;border-left:8px solid var(--ok);background:var(--okbg);border-radius:8px;padding:8px 14px;margin:10px 0}
+.reveal.show{display:block}
+.reveal ul{margin:4px 0;padding-left:22px}
+.stuck{font-size:16px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.bank{background:#f4f1e6;border-radius:8px;padding:6px 12px;font-size:17px;margin:8px 0}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+.card{border:6px solid var(--blue);border-radius:16px;padding:18px;text-align:center;margin:12px 0;background:#fff}
+.card .big{font-size:34px;font-weight:800;line-height:1.2}
+.card.g{border-color:var(--ok);background:var(--okbg)}.card.y{border-color:#c8940a;background:#fff6dc}.card.r{border-color:var(--no);background:var(--nobg)}
+.rate button{display:block;width:100%;margin:8px 0}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:520px){body{font-size:18px}h1{font-size:25px}section.chunk{padding:12px 12px}}
+@media print{.bar,button.go,button.sm{display:none}section.chunk{display:block!important;break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="kick">Living Earth GATE · Unit 2.3 Changing Earth, Changing Life · Day 2 · Work at your own pace</div><h1>A two-way street</h1>
+<div class="goal"><b>Today's goal:</b> I can name examples of how Earth and life have changed, and describe one way Earth changed life and one way life changed Earth. I can explain how events in Earth's history changed life, and how life in turn changed Earth.</div>
+<div><b>Science practice:</b> Engaging in argument from evidence &nbsp; <b>Crosscutting concept:</b> Stability and change</div></div></header>
+<div class="bar"><div><span id="lab"></span><span class="track"><span class="fill" id="fill"></span></span></div></div>
+<main class="wrap">
+<div class="how"><h2>How this page works</h2><ol>
+<li>You work on your own today. Your teacher is helping students one at a time.</li>
+<li>Each part opens after the one before it. Read the part, then write in your notebook.</li>
+<li>"Write this" boxes are what you copy into your notebook. Your notebook pages are the same order as this page.</li>
+<li>"Try first" means write your own answer before you look at the check.</li>
+<li>A "Check" gives feedback right away. If you choose a wrong answer, read why, and try again.</li></ol>
+
+<p><b>Suggested pacing:</b> This is a Monday, so the period is shorter. About 8 minutes per part. Skip the part marked "If time" if you are short on time.</p></div>
+<section class="chunk">
+<span class="nb">Notebook: Part 1</span><h2>Feedback</h2>
+<p>A <b>feedback</b> is a change that causes another change, and that second change comes back and affects the first one.</p>
+<p>Earth and life often change each other in loops like this.</p>
+<div class="check"><div class="q">Check: Which one is a feedback?</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. Each change leads to the next, and the last one comes back to the first.">Plant roots hold soil. Soil lets plants grow. More plants hold more soil.</button>
+<button class="opt" data-ok="0" data-fb="Not quite. This is one change that causes another. Nothing comes back to affect the eruption.">A volcano erupts. Ash covers a field.</button>
+<button class="opt" data-ok="0" data-fb="Not quite. This is one change that causes another. The dead fish do not change the lake&#x27;s water.">A lake dries up. Fish die.</button>
+</div><div class="fb"></div></div>
+<div class="write-task"><div class="try">Try first</div> In your notebook, write what a feedback is in your own words.
+<button class="sm wrote" data-target="r0">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r0"><b>Check.</b> A good answer says that one change causes another, and the second change comes back and affects the first.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 2</span><h2>Sort: Which way did the change go?</h2>
+<p>Mark each example in your notebook table. Then check it below. Think about what changed and what caused it.</p>
+<div class="check"><div class="q">Check: A dry period shrinks a lake. Fish that need deep water die.</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. Water in the hydrosphere changed, and living things were affected.">Earth changed life</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Water in the hydrosphere changed, and living things were affected.">Life changed Earth</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Water in the hydrosphere changed, and living things were affected.">Both</button>
+</div><div class="fb"></div></div>
+<div class="check"><div class="q">Check: Earthworms mix and loosen soil.</div><div class="opts">
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Living things changed the soil, which is part of the geosphere.">Earth changed life</button>
+<button class="opt" data-ok="1" data-fb="Yes. Living things changed the soil, which is part of the geosphere.">Life changed Earth</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Living things changed the soil, which is part of the geosphere.">Both</button>
+</div><div class="fb"></div></div>
+<div class="check"><div class="q">Check: Rising sea level covers a coast. Land plants there die.</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. The ocean changed, and living things were affected.">Earth changed life</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. The ocean changed, and living things were affected.">Life changed Earth</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. The ocean changed, and living things were affected.">Both</button>
+</div><div class="fb"></div></div>
+<div class="check"><div class="q">Check: Beavers build a dam. A pond forms behind it.</div><div class="opts">
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Living things changed the land and water.">Earth changed life</button>
+<button class="opt" data-ok="1" data-fb="Yes. Living things changed the land and water.">Life changed Earth</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Living things changed the land and water.">Both</button>
+</div><div class="fb"></div></div>
+<div class="check"><div class="q">Check: A river changes course and leaves a dry channel. Willow trees there die.</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. The river changed, and living things were affected.">Earth changed life</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. The river changed, and living things were affected.">Life changed Earth</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. The river changed, and living things were affected.">Both</button>
+</div><div class="fb"></div></div>
+<div class="check"><div class="q">Check: Plant roots hold soil in place on a hillside, so less soil washes away.</div><div class="opts">
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Living things changed what happens to the soil.">Earth changed life</button>
+<button class="opt" data-ok="1" data-fb="Yes. Living things changed what happens to the soil.">Life changed Earth</button>
+<button class="opt" data-ok="0" data-fb="Not quite. Think about what changed, and what caused it. Living things changed what happens to the soil.">Both</button>
+</div><div class="fb"></div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk iftime">
+<span class="nb">If time</span><h2>Draw a loop</h2>
+<p>Do this part if you have time. Pick one example from Part 2, or one from Day 1.</p>
+<p>In your notebook, write four steps in the boxes. Each step should cause the next. Step 4 should come back and affect Step 1.</p>
+<div class="write-task"><div class="try">Try first</div> Fill the four boxes, then write your loop in words.
+<button class="sm wrote" data-target="r2">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r2"><b>Check your loop.</b> Does each step cause the next one? Does Step 4 affect Step 1? Example: roots hold soil, soil stays, more plants grow, more roots hold soil.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 4</span><h2>The oxygen story begins</h2>
+<p>Read the three observations in your notebook. Each one comes from the rock record.</p>
+<p><ul><li><b>A.</b> Stromatolites: layered structures built by mats of microbes, in rocks more than 3 billion years old.</li><li><b>B.</b> Banded iron formations: iron stays dissolved in water with little oxygen. It turns to solid rust when oxygen is present.</li><li><b>C.</b> Rusty red layers that formed on land, in rocks younger than most banded iron formations.</li></ul></p>
+<div class="check"><div class="q">Check: Which observation is a clue that living things that make oxygen existed very early?</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. Photosynthesis releases oxygen, so some of these microbes could have made it.">A: stromatolites, because some microbe mats use photosynthesis</button>
+<button class="opt" data-ok="0" data-fb="Not quite. These show that oxygen was present on land. They do not show where it came from.">C: rusty red layers on land</button>
+<button class="opt" data-ok="0" data-fb="Not quite. These show that oxygen was in the water. They do not show where it came from.">B: banded iron formations</button>
+</div><div class="fb"></div></div>
+<div class="write-task"><div class="try">Try first</div> In the table, write what each observation suggests.
+<button class="sm wrote" data-target="r3">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r3"><b>Check.</b> A: microbes that may release oxygen lived more than 3 billion years ago. B: oxygen was in the ancient oceans, so iron rusted and settled as layers. C: oxygen also reached the air and land, so iron on land rusted.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 5</span><h2>Put the evidence in order</h2>
+<p>Write A, B, and C in the order you think the events happened. Explain your order.</p>
+<div class="write-task"><div class="try">Try first</div> Write your order and your reason.
+<button class="sm wrote" data-target="r4">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r4"><b>Check.</b> A strong order is A, B, C. First microbes released oxygen (A). Oxygen built up in the oceans and rusted the iron (B). Then oxygen reached the air and land (C). Your reason should name how each step needs the one before it.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Part 6</span><h2>Your claim so far</h2>
+<p>Question: Did life change the atmosphere and oceans?</p>
+<div class="write-task"><div class="try">Try first</div> Write a claim. Name the observation that best supports it.
+<button class="sm wrote" data-target="r5">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r5"><b>Check your CER.</b> Does yours have each of these?<ul><li>A claim that answers the question, such as: Yes, life changed the atmosphere and oceans.</li><li>One observation (A, B, or C) named as support.</li><li>A short reason why that observation supports your claim.</li></ul><p>Add anything that is missing, in a different color.</p></div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Summary</span><h2>Today in one sentence</h2>
+<p>Check: does your summary name the key idea and one piece of evidence?</p>
+<div class="write"><b class="t">Write this:</b> Write today's summary in your own words.</div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk"><span class="nb">Checkpoint</span><h2>Show your teacher where you are</h2>
+<p>Look at your notebook. Is every box for today filled in? Choose the sentence that fits you best.</p>
+<div class="rate">
+<button class="sm" data-c="g" data-t="I got it. My notebook is complete.">I got it. My notebook is complete.</button>
+<button class="sm" data-c="y" data-t="I mostly got it. I have a question.">I mostly got it. I have a question.</button>
+<button class="sm" data-c="r" data-t="I am stuck. I need help.">I am stuck. I need help.</button></div>
+<div class="card" id="card" style="display:none"><div class="big"></div><p class="sub"></p></div>
+<p><b>Exit ticket</b> (notebook page 14, Day 1 box): Give one example of a feedback between Earth and life.</p>
+<p>Then turn in today's notebook pages on Canvas. Nothing you chose on this page is saved or sent anywhere.</p></section>
+</main><footer>Unit 2.3 Changing Earth, Changing Life · Day 2</footer>
+<script>
+(function(){
+var chunks=[].slice.call(document.querySelectorAll('section.chunk')),cur=0,firstTry=0,total=0,fill=document.getElementById('fill'),lab=document.getElementById('lab');
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function progress(){var done=chunks.filter(function(c){return c.dataset.done==='1';}).length;fill.style.width=(100*done/chunks.length)+'%';lab.textContent='Part '+Math.min(cur+1,chunks.length)+' of '+chunks.length;}
+function open(n){cur=n;chunks[n].classList.add('on');progress();setTimeout(function(){chunks[n].scrollIntoView({behavior:'smooth',block:'start'});},50);}
+function finish(c){c.dataset.done='1';var b=c.querySelector('.go');if(b){b.disabled=false;}}
+chunks.forEach(function(c,idx){
+  var go=c.querySelector('.go'),need=0;
+  c.querySelectorAll('.check').forEach(function(q){
+    need++;total++;var tries=0;var box=q;var opts=[].slice.call(q.querySelectorAll('.opt'));
+    var holder=q.querySelector('.opts');shuffle(opts).forEach(function(o){holder.appendChild(o);});
+    opts.forEach(function(o){o.addEventListener('click',function(){
+      if(q.dataset.solved==='1')return;tries++;
+      var fb=q.querySelector('.fb');fb.className='fb show '+(o.dataset.ok==='1'?'ok':'no');fb.innerHTML=o.dataset.fb;
+      if(o.dataset.ok==='1'){o.classList.add('right');q.dataset.solved='1';if(tries===1)firstTry++;
+        if(c.querySelectorAll('.check[data-solved="1"]').length===c.querySelectorAll('.check').length&&(!c.querySelector('.write-task')||c.dataset.wrote==='1'))go.disabled=false;}
+      else{o.classList.add('wrong');o.disabled=true;}
+    });});
+  });
+  c.querySelectorAll('.wrote').forEach(function(b){b.addEventListener('click',function(){
+    var r=document.getElementById(b.dataset.target);r.classList.add('show');b.style.display='none';c.dataset.wrote='1';
+    if(c.querySelectorAll('.check[data-solved="1"]').length===c.querySelectorAll('.check').length)go.disabled=false;
+  });});
+  if(go){var locked=c.querySelectorAll('.check').length>0||c.querySelectorAll('.wrote').length>0;go.disabled=locked;
+    go.addEventListener('click',function(){c.dataset.done='1';go.style.display='none';
+      if(idx+1<chunks.length)open(idx+1);progress();});}
+});
+document.querySelectorAll('.rate button').forEach(function(b){b.addEventListener('click',function(){
+  var card=document.getElementById('card');card.className='card '+b.dataset.c;
+  card.querySelector('.big').textContent=b.dataset.t;
+  card.querySelector('.sub').textContent='Checks right on the first try: '+firstTry+' of '+total+'. Show this screen to your teacher.';
+  card.style.display='block';});});
+open(0);
+})();
+</script></body></html>
