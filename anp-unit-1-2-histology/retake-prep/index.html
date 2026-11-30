@@ -145,11 +145,11 @@ function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function nm(s){return (s||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim()}
 function ltOf(sk){return SK[sk]?SK[sk].lt:'LT1'}
-function newState(){var r={};LTS.forEach(function(l){r[l.id]=[0,0]});return {r:r,s:{},known:{},miss:{},pl:{},w:{sa:{},model:{},cases:0,words:0,game:0,match:0,boss:0},v:1}}
+function newState(){var r={};LTS.forEach(function(l){r[l.id]=[0,0]});return {r:r,s:{},known:{},miss:{},pl:{},w:{sa:{},model:{},cases:0,words:0,game:0,match:0,boss:0},f:{},v:2}}
 function save(){if(!SKEY)return;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
-function load(){S=newState();try{var o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o&&o.v===1){S=o;LTS.forEach(function(l){if(!S.r[l.id])S.r[l.id]=[0,0]})}}catch(e){}}
+function load(){S=newState();try{var o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o&&o.v===1){S.w=o.w||S.w;S.known=o.known||{};S.miss=o.miss||{};save()}else if(o&&o.v===2){S=o;if(!S.f)S.f={};LTS.forEach(function(l){if(!S.r[l.id])S.r[l.id]=[0,0]})}}catch(e){}}
 /* path: which review style. Every answer counts toward a learning target. */
-function tally(sk,ok,path){var lt=ltOf(sk);S.r[lt][1]++;if(ok)S.r[lt][0]++;
+function tally(sk,ok,path,key){if(key){if(!S.f)S.f={};if(S.f.hasOwnProperty(key)){save();return}S.f[key]=ok?1:0}var lt=ltOf(sk);S.r[lt][1]++;if(ok)S.r[lt][0]++;
   if(!S.s[sk])S.s[sk]=[0,0];S.s[sk][1]++;if(ok)S.s[sk][0]++;
   if(path){if(!S.pl[path])S.pl[path]={};if(!S.pl[path][lt])S.pl[path][lt]=[0,0];S.pl[path][lt][1]++;if(ok)S.pl[path][lt][0]++}
   save()}
@@ -206,7 +206,7 @@ function home(){window.scrollTo(0,0);gmStop();
   h+='<div class="chips">'+focus.map(function(k){return '<span class="chip f">'+esc(SK[k].name)+'</span>'}).join('')+'</div>';
   var notes=focus.filter(function(k){return P.weak[k]!==true});
   if(notes.length)h+='<details><summary>What your '+esc(CFG.cfa)+' shows</summary><ul>'+notes.map(function(k){return '<li><b>'+esc(SK[k].name)+':</b> '+esc(P.weak[k])+'</li>'}).join('')+'</ul></details>';
-  h+='</div>'+planBox()+'<h2>Choose a way to review</h2><p class="note">Every path counts toward the table above. If a target is stuck, switch to a different style.</p><div class="cards">'+PATHS.map(pathCard).join('')+'</div>'+turnIn();
+  h+='</div>'+planBox()+'<h2>Choose a way to review</h2><p class="note">Every path counts toward the table above. Only your first answer to each question counts. Hints and second tries help you learn, but they do not change your score. If a target is stuck, switch to a different style.</p><div class="cards">'+PATHS.map(pathCard).join('')+'</div>'+turnIn();
   app.innerHTML=h}
 function lvl(p){return p>=90?[4,'Exceeds']:p>=80?[3,'Mastered']:p>=60?[2,'Approaching']:[1,'Beginning']}
 function ptLT(lt){if(!P.took)return null;var c=0,n=0;Object.keys(SK).forEach(function(k){var x=SK[k];if(x.lt===lt&&x.q>=0){n++;if(P.q.charAt(x.q)==='1')c++}});return [c,n]}
@@ -255,7 +255,7 @@ function wordQ(c,defToTerm){var others=shuf(GLOSS.filter(function(g){return g.t!
   if(others.length<3)others=others.concat(shuf(GLOSS.filter(function(g){return g.t!==c.t&&others.indexOf(g)<0})).slice(0,3-others.length));
   if(defToTerm)return {c:c,prompt:'Which word means: "'+c.d+'"',opts:shuf([c.t].concat(others.map(function(g){return g.t}))),ans:c.t};
   return {c:c,prompt:'What does "'+c.t+'" mean?',opts:shuf([c.d].concat(others.map(function(g){return g.d}))),ans:c.d}}
-function wordAns(j,btn){var q=wl.qs[wl.i];if(q.done)return;q.done=true;var ok=q.opts[j]===q.ans;tally(q.c.sk,ok,'words');S.w.words++;
+function wordAns(j,btn){var q=wl.qs[wl.i];if(q.done)return;q.done=true;var ok=q.opts[j]===q.ans;tally(q.c.sk,ok,'words','words:'+q.c.t);S.w.words++;
   if(ok){wl.right++;S.known[q.c.t]=1;delete S.miss[q.c.t]}else{S.miss[q.c.t]=1;delete S.known[q.c.t]}save();
   document.querySelectorAll('#wo .opt').forEach(function(b){var o=q.opts[+b.getAttribute('data-j')];if(o===q.ans)b.classList.add('ok');else if(b===btn)b.classList.add('bad')});
   document.getElementById('wf').innerHTML='<p class="fb '+(ok?'ok':'bad')+'">'+(ok?'Correct. ':'Not quite. ')+'<b>'+esc(q.c.t)+'</b>: '+esc(q.c.d)+(q.c.p?' <i>('+esc(q.c.p)+')</i>':'')+'</p>'+(ok?'':fixNote(q.c.sk))+'<button class="go" onclick="wordNext()">'+(wl.i+1<wl.qs.length?'Next':'Finish')+'</button>'}
@@ -275,7 +275,7 @@ function writeCheck(){var q=wi.qs[wi.i],t=document.getElementById('saT').value.t
   var h='<div class="ans"><b>A strong answer includes:</b>';q.a.forEach(function(a,j){h+='<label class="chk"><input type="checkbox" data-j="'+j+'"> '+esc(a)+'</label>'});
   h+='</div><p>Check each point that your answer includes. Be honest; this is for you.</p><button class="go" id="saD">Done checking</button>';var f=document.getElementById('saF');f.innerHTML=h;document.getElementById('saB').disabled=true;
   document.getElementById('saD').onclick=function(){var n=document.querySelectorAll('#saF input:checked').length,ok=n>=q.a.length-0;var part=n>=Math.ceil(q.a.length/2);
-    tally(q.sk,ok,'write');S.w.sa[q.q]={a:t,ok:ok};save();
+    tally(q.sk,ok,'write','write:'+q.q);S.w.sa[q.q]={a:t,ok:ok};save();
     f.innerHTML='<p class="fb '+(ok?'ok':part?'part':'bad')+'">'+(ok?'You hit every point. That counts as correct.':'You hit '+n+' of '+q.a.length+' points. Add the missing ones to your notes. This counts as "not yet."')+'</p><button class="go" onclick="writeNext()">'+(wi.i+1<wi.qs.length?'Next question':'Finish')+'</button>'}}
 function writeNext(){wi.i++;if(wi.i<wi.qs.length)renderWrite();else{app.innerHTML='<h2>Write It Out done</h2><div class="sum"><p>Your answers are saved and go into <b>Copy my work</b>.</p></div><button class="go" onclick="startWrite()">Four more questions</button>'+back()}}
 
@@ -291,7 +291,7 @@ function mPick(side,i){var b=document.getElementById(side+i);if(b.classList.cont
   if(!mu.sel||mu.sel[0]===side){document.querySelectorAll('.m.sel').forEach(function(x){x.classList.remove('sel')});mu.sel=[side,i];b.classList.add('sel');return}
   var L=side==='L'?i:mu.sel[1],Rr=side==='R'?i:mu.sel[1],g=mu.left[L],ok=g.t===mu.right[Rr].t;
   var bl=document.getElementById('L'+L),br=document.getElementById('R'+Rr);mu.sel=null;document.querySelectorAll('.m.sel').forEach(function(x){x.classList.remove('sel')});
-  tally(g.sk,ok,'match');S.w.match++;
+  tally(g.sk,ok,'match','match:'+g.t);S.w.match++;
   if(ok){bl.classList.add('gone');br.classList.add('gone');mu.ok++;mu.got++;S.known[g.t]=1;delete S.miss[g.t];save();document.getElementById('mF').innerHTML='';
     if(mu.got===mu.rounds[mu.r].length){mu.r++;document.getElementById('mF').innerHTML=mu.r<mu.rounds.length?'<p class="fb ok">Round cleared!</p><button class="go" onclick="renderMatch()">Next round</button>':'<div class="sum"><p><b>Board cleared!</b> '+mu.ok+' matches, '+mu.miss+' misses.</p></div><button class="go" onclick="startMatch()">Play again</button>'}}
   else{mu.miss++;S.miss[g.t]=1;save();bl.classList.add('wrong');br.classList.add('wrong');setTimeout(function(){bl.classList.remove('wrong');br.classList.remove('wrong')},700);
@@ -310,11 +310,11 @@ function renderCase(){window.scrollTo(0,0);var c=cs.c,h='<h2>Prove It: '+esc(c.t
   app.innerHTML=h+'</div>'+back();
   document.querySelectorAll('#co .opt').forEach(function(b){b.onclick=function(){caseOpt(+b.getAttribute('data-i'),b)}})}
 function caseOpt(i,b){var part=cs.step===0?cs.c.claim:cs.c.reason,o=part.opts[i],ok=o[1]==='best';
-  if(cs.firstTry){tally(cs.c.sk,ok,'cases');cs.firstTry=false}
+  if(cs.firstTry){tally(cs.c.sk,ok,'cases','cases:'+cs.c.title+':'+cs.step);cs.firstTry=false}
   b.classList.add(ok?'ok':'bad');document.getElementById('cf').innerHTML='<p class="fb '+(ok?'ok':'bad')+'">'+esc(o[2])+'</p>'+(ok?'<button class="go" onclick="caseNext()">Next step</button>':'<p class="note">Try another answer.</p>')}
 function caseEvCheck(){var want=cs.c.evOk,got=[];document.querySelectorAll('#ce input:checked').forEach(function(x){got.push(x.value)});
   var ok=want.length===got.length&&want.every(function(w){return got.indexOf(w)>=0});
-  if(cs.firstTry){tally(cs.c.sk,ok,'cases');cs.firstTry=false}
+  if(cs.firstTry){tally(cs.c.sk,ok,'cases','cases:'+cs.c.title+':'+cs.step);cs.firstTry=false}
   document.getElementById('cf').innerHTML=ok?'<p class="fb ok">Yes: Evidence '+want.join(', ')+'.</p><button class="go" onclick="caseNext()">Next step</button>':'<p class="fb bad">Not quite. Reread each piece. Does it point to this claim, or is it just background?</p>'+(cs.tries=(cs.tries||0)+1,cs.tries>=2?'<p class="fb part">The supporting evidence is '+want.join(', ')+'.</p><button class="go" onclick="caseNext()">Next step</button>':'')}
 function caseNext(){cs.step++;cs.firstTry=true;cs.tries=0;if(cs.step<3){renderCase();return}S.w.cases++;save();
   cs.k++;app.innerHTML='<h2>Case closed</h2><div class="sum"><p>You built a full claim, evidence, and reasoning answer. On the test, write it in that same order.</p></div>'+(cs.k<CASES.length?'<button class="go" onclick="caseOpen()">Next case</button>':'<p>You finished every case!</p>')+back()}
@@ -366,7 +366,7 @@ function rushQ(){gmStop();if(gm.hearts<=0)return gameOver();if(gm.i>=gm.rush.len
   gshell('<div class="timer"><i id="tb"></i></div><div class="gq"><h3>'+esc(q.prompt)+'</h3><div id="go">'+q.opts.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div></div><div class="gmsg" id="gmsg"></div>');
   document.querySelectorAll('#go .opt').forEach(function(b){b.onclick=function(){rushAns(+b.getAttribute('data-j'),b)}});
   gT=setInterval(function(){t-=1;var tb=document.getElementById('tb');if(tb)tb.style.width=t+'%';if(t<=0){gmStop();rushAns(-1,null)}},150)}
-function rushAns(j,btn){gmStop();var q=gm.rush[gm.i];if(q.done)return;q.done=true;var ok=j>=0&&q.opts[j]===q.ans;tally(q.c.sk,ok,'game');S.w.game++;
+function rushAns(j,btn){gmStop();var q=gm.rush[gm.i];if(q.done)return;q.done=true;var ok=j>=0&&q.opts[j]===q.ans;tally(q.c.sk,ok,'game','game:'+q.c.t);S.w.game++;
   document.querySelectorAll('#go .opt').forEach(function(b){b.disabled=true;var o=q.opts[+b.getAttribute('data-j')];if(o===q.ans)b.classList.add('ok');else if(b===btn)b.classList.add('bad')});
   var m=document.getElementById('gmsg');
   if(ok){gm.score+=10*gm.combo;gm.combo=Math.min(gm.combo+1,5);gm.best=Math.max(gm.best,gm.combo);S.known[q.c.t]=1;delete S.miss[q.c.t];m.className='gmsg goodm';m.textContent='+'+(10*(gm.combo-1||1))+'!'}
@@ -376,7 +376,7 @@ function bossStart(){gm.boss={hp:5,qs:choose(MC,7),k:0};bossQ()}
 function bossQ(){if(gm.hearts<=0)return gameOver();var B=gm.boss;if(B.hp<=0)return victory();if(B.k>=B.qs.length){B.qs=B.qs.concat(choose(MC,4))}var q=B.qs[B.k];var order=shuf([0,1,2,3]);
   gshell('<div class="boss"><svg viewBox="0 0 130 110"><ellipse cx="65" cy="62" rx="46" ry="40" fill="#8a2be2"/><circle cx="48" cy="52" r="9" fill="#fff"/><circle cx="82" cy="52" r="9" fill="#fff"/><circle cx="50" cy="54" r="4"/><circle cx="80" cy="54" r="4"/><path d="M45 82 Q65 70 85 82" stroke="#fff" stroke-width="4" fill="none"/></svg><div class="hp"><i style="width:'+(B.hp*20)+'%"></i></div></div><div class="gq"><h3>'+esc(q.q)+'</h3><div id="go">'+order.map(function(i){return '<button class="opt" data-i="'+i+'">'+esc(q.o[i])+'</button>'}).join('')+'</div></div><div class="gmsg" id="gmsg"></div>');
   document.querySelectorAll('#go .opt').forEach(function(b){b.onclick=function(){bossAns(+b.getAttribute('data-i'),b,q)}})}
-function bossAns(i,btn,q){var ok=i===0;tally(q.sk,ok,'game');S.w.boss++;save();
+function bossAns(i,btn,q){var ok=i===0;tally(q.sk,ok,'game','boss:'+q.q);S.w.boss++;save();
   document.querySelectorAll('#go .opt').forEach(function(b){b.disabled=true;if(+b.getAttribute('data-i')===0)b.classList.add('ok');else if(b===btn)b.classList.add('bad')});
   var m=document.getElementById('gmsg');if(ok){gm.boss.hp--;gm.score+=25*gm.combo;gm.combo=Math.min(gm.combo+1,5);m.className='gmsg goodm';m.textContent='Hit! '+q.w}
   else{gm.hearts--;gm.combo=1;m.className='gmsg badm';m.innerHTML=esc('The boss hits back. '+q.w)+(isWeak(q.sk)&&P.weak[q.sk]!==true?'<br><small>'+esc(P.weak[q.sk])+'</small>':'')}
@@ -395,7 +395,7 @@ function rtStatus(){var R=CFG.retake,tot=0,ok=true,rows=[];
   return {ok:ok,tot:tot,rows:rows,code:rtHash(key+'|'+R.salt)}}
 var _rtPlan=planBox;
 planBox=function(){var st=rtStatus(),h='<div class="panel" style="border:3px solid '+(st.ok?'#1a7f37':'#b45309')+'"><h2 style="margin-top:0">'+(st.ok?'Retake earned for Unit '+CFG.retake.unit+'!':'Earn your Unit '+CFG.retake.unit+' final retake')+'</h2>';
-  h+='<p>To earn it: reach <b>Level 3 (80% or higher)</b> on every learning target, with at least 4 answers on each, and at least <b>'+CFG.retake.min+' answers</b> in all. Then copy your work into Canvas by <b>Thursday, Dec 17 at 11:59 PM</b>. The retake is on finals day, Friday, Dec 18.</p><ul>';
+  h+='<p>To earn it: reach <b>Level 3 (80% or higher)</b> on every learning target, with at least 4 answers on each, and at least <b>'+CFG.retake.min+' answers</b> in all. Then copy your work into Canvas by <b>Thursday, Dec 17 at 11:59 PM</b>. The retake is on finals day, Friday, Dec 18.</p><p>Only your <b>first answer</b> to each question counts. If you see a question again, it is practice only.</p><ul>';
   st.rows.forEach(function(x){h+='<li>'+(x.good?'✅':'⬜')+' <b>'+x.id+'</b>: '+(x.n?x.c+' of '+x.n+' right ('+x.pct+'%)':'not started')+(x.good?'':x.n<4?' · needs '+(4-x.n)+' more answers':' · needs 80%')+'</li>'});
   h+='<li>'+(st.tot>=CFG.retake.min?'✅':'⬜')+' Answers in all: <b>'+st.tot+' of '+CFG.retake.min+'</b></li></ul>';
   h+=st.ok?'<p><b>Next:</b> press <b>Copy my work</b> at the bottom and submit it in Canvas.</p>':'<p class="note">Every answer counts toward your percent, so slow down and read the feedback.</p>';

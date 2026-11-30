@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy: Your Final Retakes</title>
+<style>
+:root{--bg:#f5f7f6;--panel:#fff;--ink:#14211f;--muted:#4d5f5b;--line:#d3dcd9;--accent:#0d6b5f;--accent-soft:#e1f0ec;--warn:#9a4a00;--warn-soft:#fbeee0;--ok:#1a7f37;--ok-soft:#e3f4e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;border-bottom:4px solid var(--accent);padding-bottom:8px}
+h2{font-size:22px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.card.earned{border:3px solid var(--ok)}
+.card.started{border:3px solid var(--warn)}
+.go{display:inline-block;font-weight:800;color:#fff;background:var(--accent);padding:8px 16px;border-radius:10px;text-decoration:none;margin:6px 8px 0 0}
+.go.alt{background:#fff;color:var(--accent);border:2px solid var(--accent);padding:6px 14px}
+.go:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+label{font-weight:800;display:block;margin-bottom:6px}
+input[type=text]{font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:10px;width:100%;max-width:340px}
+button{font:inherit;font-weight:800;padding:8px 16px;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin:8px 8px 0 0}
+button.alt{background:#fff;color:var(--accent);font-weight:700;padding:4px 12px;font-size:16px}
+.pill{display:inline-block;font-size:15px;font-weight:800;padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.mid{background:var(--warn-soft);color:var(--warn)}.pill.no{background:#eef1f0;color:var(--muted)}
+.meter{height:14px;background:#e6ebe9;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.meter span{display:block;height:100%;background:var(--accent)}
+.card.earned .meter span{background:var(--ok)}
+ul.checks{list-style:none;margin:8px 0 4px;padding:0}
+ul.checks li{padding:6px 0;border-top:1px solid var(--line)}
+.small{color:var(--muted);font-size:15px}
+.note{background:var(--accent-soft);border-left:6px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0}
+.warn{background:var(--warn-soft);border-left:6px solid var(--warn);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0}
+ol.steps{margin:6px 0 0;padding-left:24px}ol.steps li{padding:2px 0}
+</style></head><body><main>
+<h1>Anatomy: Your Final Retakes</h1>
+<p class="sub">Finals day is <b>Friday, Dec 18</b>. You can retake up to <b>3 unit tests</b>. You earn each retake with that unit's Final Retake Prep.</p>
+
+<section class="card" id="signin">
+<h2>Sign in</h2>
+<p>Type your first and last name the way it shows in Canvas. Use the same name you typed on the prep pages.</p>
+<label for="nm">Your name</label>
+<input id="nm" type="text" autocomplete="off" placeholder="First Last">
+<br><button id="go" type="button">Show my retakes</button>
+<p class="small">Your practice is saved on this device only. Nothing is sent anywhere. Open this page on the same device you practice on.</p>
+</section>
+
+<div id="me" hidden></div>
+
+<section class="card">
+<h2>How you earn a retake</h2>
+<ol class="steps">
+<li>Open the unit's prep page. Type your first and last name.</li>
+<li>Practice until every learning target is at <b>Level 3 (80% or higher)</b>. You need at least 4 answers on each target and at least 20 answers in all.</li>
+<li>Only your <b>first answer</b> to each question counts. Hints and second tries help you learn, but they do not change your score.</li>
+<li>Press <b>Copy my work</b> on the prep page. Paste it into that unit's Final Retake Prep assignment in Canvas. Press Submit.</li>
+<li>Submit by <b>Thursday, Dec 17 at 11:59 PM</b>. On Dec 18, the retakes you earned show up in the Finals module.</li>
+</ol>
+<p class="note"><b>Unit 2.5 has a second way.</b> Your Day 16 personal review also counts if it shows Level 3 or 4 on every learning target. Submit it by <b>Friday, Dec 11</b>. You only need one of the two.</p>
+</section>
+</main>
+<script>
+var LEVEL=80, MIN_EACH=4;
+var COURSE="https://kernhigh.instructure.com/courses/342931/assignments/";
+var UNITS=[
+ {u:"1.1",name:"Intro to Anatomy",key:"ret11",path:"../anp-unit-1-1-intro-to-anatomy/retake-prep/",a:13984283,min:20,lts:[["LT1","Levels of organization, life functions, and survival needs"],["LT2","Directional terms, body cavities, and membranes"],["LT3","Organelles, cell transport, and protein synthesis"]]},
+ {u:"1.2",name:"Histology",key:"ret12",path:"../anp-unit-1-2-histology/retake-prep/",a:13984284,min:20,lts:[["LT1","Recognize the four tissue types by structure"],["LT2","What each tissue does"],["LT3","How tissues combine to make an organ work"]]},
+ {u:"1.3",name:"Integumentary System",key:"ret13",path:"../anp-unit-1-3-integumentary-system/retake-prep/",a:13984285,min:20,lts:[["LT1","Skin layers and structures built for protection and sensing"],["LT2","Skin and homeostasis, damage, and disorders"]]},
+ {u:"1.4",name:"Skeletal System",key:"ret14",path:"../anp-unit-1-4-skeletal-system/retake-prep/",a:13984286,min:20,lts:[["LT1","Bone tissue, cells, remodeling, and calcium"],["LT2","Major bones and bone markings"],["LT3","Joints and movement"],["LT4","Injuries, disorders, and forensics"]]},
+ {u:"2.5",name:"Muscular System",key:"ret25",path:"../anp-unit-2-5-muscular-system/retake-prep/",a:13992117,min:20,day16:true,lts:[["LT1","Muscle types, jobs, and structure"],["LT2","How muscles contract"],["LT3","Energy, fatigue, and fiber types"],["LT4","Muscle teams, disorders, and levers"]]}
+];
+var NAMEKEY="anp-final-retakes-name";
+/* Same name rule as the prep pages, so the saved progress is found. */
+function nm(s){return (s||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()}
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+
+function status(U,name){
+  var raw=null,S=null,old=false;
+  raw=get(U.key+":"+nm(name));
+  try{S=JSON.parse(raw||"null")}catch(e){S=null}
+  if(S&&S.v===1){old=true;S=null}
+  var rows=[],tot=0,good=0;
+  U.lts.forEach(function(l){var r=(S&&S.r&&S.r[l[0]])||[0,0];var pct=r[1]?Math.round(100*r[0]/r[1]):0;
+    var ok=r[1]>=MIN_EACH&&pct>=LEVEL;if(ok)good++;tot+=r[1];rows.push({id:l[0],name:l[1],c:r[0],n:r[1],pct:pct,ok:ok})});
+  var totOk=tot>=U.min;
+  var checks=U.lts.length+1,done=good+(totOk?1:0);
+  return {rows:rows,tot:tot,totOk:totOk,earned:good===U.lts.length&&totOk,started:tot>0,old:old,pct:Math.round(100*done/checks),done:done,checks:checks};
+}
+function need(x){
+  if(x.ok)return "";
+  if(x.n<MIN_EACH)return " · needs "+(MIN_EACH-x.n)+" more answer"+(MIN_EACH-x.n===1?"":"s");
+  return " · needs "+LEVEL+"% (answer new questions right to raise it)";
+}
+function card(U,st,name){
+  var cls=st.earned?"earned":st.started?"started":"";
+  var pill=st.earned?'<span class="pill ok">Earned on this device</span>':st.started?'<span class="pill mid">In progress</span>':'<span class="pill no">Not started</span>';
+  var h='<section class="card '+cls+'"><h2>Unit '+U.u+': '+esc(U.name)+pill+'</h2>';
+  h+='<div class="meter" role="img" aria-label="'+st.done+' of '+st.checks+' checks done"><span style="width:'+st.pct+'%"></span></div>';
+  h+='<p class="small">'+st.done+' of '+st.checks+' checks done</p><ul class="checks">';
+  st.rows.forEach(function(x){h+='<li>'+(x.ok?"✅":"⬜")+' <b>'+x.id+'</b> '+esc(x.name)+': '+(x.n?x.c+" of "+x.n+" right ("+x.pct+"%)":"not started")+need(x)+'</li>'});
+  h+='<li>'+(st.totOk?"✅":"⬜")+' <b>Answers in all:</b> '+st.tot+' of '+U.min+'</li></ul>';
+  if(st.old)h+='<p class="warn">Your earlier practice on this unit was saved before the first-answer rule. Open the prep page to start your count again.</p>';
+  if(st.earned){
+    h+='<p><b>Next:</b> open the prep page, press <b>Copy my work</b>, and submit it in Canvas by Thu, Dec 17 at 11:59 PM. Your teacher checks it. If you already submitted, you are set.</p>';
+  }else if(st.started){
+    var weak=st.rows.filter(function(x){return !x.ok}).map(function(x){return x.id});
+    h+='<p><b>Next:</b> keep practicing'+(weak.length?' '+weak.join(", "):'')+(st.totOk?'':', and reach '+U.min+' answers in all')+'.</p>';
+  }else if(!st.old){
+    h+='<p><b>Next:</b> open the prep page and type your name. Nothing is saved for this unit on this device yet.</p>';
+  }
+  h+='<a class="go" href="'+U.path+'" target="_blank" rel="noopener">Open Unit '+U.u+' prep</a>';
+  h+='<a class="go alt" href="'+COURSE+U.a+'" target="_blank" rel="noopener">Canvas assignment</a>';
+  if(U.day16)h+='<p class="small">Or: your Day 16 personal review counts if it shows Level 3 or 4 on every learning target. Submit it by Fri, Dec 11.</p>';
+  return h+'</section>';
+}
+function show(name){
+  var me=document.getElementById("me");
+  var list=UNITS.map(function(U){return {U:U,st:status(U,name)}});
+  var earned=list.filter(function(x){return x.st.earned}).length;
+  var any=list.some(function(x){return x.st.started||x.st.old});
+  var f0=name.trim().split(/\s+/)[0];var first=esc(f0.charAt(0).toUpperCase()+f0.slice(1).toLowerCase());
+  var h='<section class="card"><h2>Hi, '+first+'</h2>';
+  h+='<p>Signed in as <b>'+esc(name.trim())+'</b>. <button class="alt" id="out" type="button">Not you? Sign in again</button></p>';
+  h+='<p>Retakes earned on this device: <b>'+earned+' of 5</b>. You can take up to <b>3</b> on Dec 18.';
+  if(earned>3)h+=' You earned more than 3. Tell your teacher which 3 you want.';
+  else if(earned<3)h+=' Start with the tests where your score is lowest. Check your scores in <a href="https://kernhigh.instructure.com/courses/342931/grades" target="_blank" rel="noopener">Canvas Grades</a>.';
+  h+='</p>';
+  if(!any)h+='<p class="warn">This device has no practice saved under this name. Check the spelling. Use the exact name you typed on the prep pages, on the device you used.</p>';
+  h+='</section>';
+  list.forEach(function(x){h+=card(x.U,x.st,name)});
+  me.innerHTML=h;me.hidden=false;document.getElementById("signin").hidden=true;
+  document.getElementById("out").onclick=function(){put(NAMEKEY,null);me.hidden=true;me.innerHTML="";document.getElementById("signin").hidden=false;var i=document.getElementById("nm");i.value="";i.focus()};
+}
+function go(){var v=document.getElementById("nm").value;if(nm(v).split(" ").length<2){alertBox("Type your first and last name.");return}put(NAMEKEY,v.trim());show(v)}
+function alertBox(t){var s=document.getElementById("signin"),p=s.querySelector(".warn");if(!p){p=document.createElement("p");p.className="warn";s.appendChild(p)}p.textContent=t}
+document.getElementById("go").onclick=go;
+document.getElementById("nm").addEventListener("keydown",function(e){if(e.key==="Enter")go()});
+/* Refresh when the student comes back from a prep tab. */
+window.addEventListener("focus",function(){var n=get(NAMEKEY);if(n&&!document.getElementById("me").hidden)show(n)});
+var saved=get(NAMEKEY);if(saved)show(saved);else document.getElementById("nm").focus();
+</script></body></html>
