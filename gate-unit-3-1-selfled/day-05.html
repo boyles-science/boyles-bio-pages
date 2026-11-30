@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 2.3 Day 5, self-paced: Evaluate the evidence</title><style>
+:root{--bg:#f7f4ec;--ink:#1d2433;--blue:#2457c5;--muted:#5b6475;--gold:#fde9a8;--line:#e2dccb;--ok:#1f8a4c;--okbg:#e8f6ee;--no:#a33a1f;--nobg:#fdeee9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.5}
+header{background:#fff;border-top:10px solid var(--blue);border-bottom:2px solid var(--line);padding:18px 20px 14px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.kick{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px}
+h2{font-size:24px;margin:0 0 8px;line-height:1.2}
+.goal{background:#eef2fb;border-radius:10px;padding:10px 14px;margin:10px 0}
+.how{border:2px solid var(--blue);border-radius:10px;background:#fff;padding:12px 16px;margin:16px 0}
+.how h2{font-size:20px;color:var(--blue)}
+.how ol{margin:6px 0 0;padding-left:24px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line);padding:6px 16px;font-size:15px;color:var(--muted)}
+.bar div{max-width:820px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.track{flex:1;height:10px;background:#e8e3d3;border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);transition:width .3s}
+section.chunk{display:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+section.chunk.on{display:block}
+.nb{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:6px}
+.iftime{border-style:dashed}
+.write{border:3px dashed var(--blue);border-radius:12px;padding:8px 16px;margin:12px 0;background:#fbfcff}
+.write b.t{color:var(--blue)}
+.write ul{margin:6px 0;padding-left:24px}
+.try{display:inline-block;border:3px solid var(--ink);border-radius:8px;padding:0 10px;font-weight:800;font-size:16px;margin:6px 0}
+table{border-collapse:collapse;margin:8px 0;font-size:17px;display:block;overflow-x:auto}
+th,td{border:2px solid var(--line);padding:4px 10px;text-align:left}th{background:#eef2fb}
+.q{margin:14px 0 6px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #b9c3dc;border-radius:10px;padding:10px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}.fb.no{background:var(--nobg);border-left:6px solid var(--no)}
+button.go,button.sm{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 4px 0}
+button.go:disabled{background:#aab4cc;cursor:not-allowed}
+button.sm{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.reveal{display:none;border-left:8px solid var(--ok);background:var(--okbg);border-radius:8px;padding:8px 14px;margin:10px 0}
+.reveal.show{display:block}
+.reveal ul{margin:4px 0;padding-left:22px}
+.stuck{font-size:16px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.bank{background:#f4f1e6;border-radius:8px;padding:6px 12px;font-size:17px;margin:8px 0}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+.card{border:6px solid var(--blue);border-radius:16px;padding:18px;text-align:center;margin:12px 0;background:#fff}
+.card .big{font-size:34px;font-weight:800;line-height:1.2}
+.card.g{border-color:var(--ok);background:var(--okbg)}.card.y{border-color:#c8940a;background:#fff6dc}.card.r{border-color:var(--no);background:var(--nobg)}
+.rate button{display:block;width:100%;margin:8px 0}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:520px){body{font-size:18px}h1{font-size:25px}section.chunk{padding:12px 12px}}
+@media print{.bar,button.go,button.sm{display:none}section.chunk{display:block!important;break-inside:avoid}}
+</style></head><body>
+<header><div class="wrap"><div class="kick">Living Earth GATE · Unit 2.3 Age of the Earth · Day 5 · Work at your own pace</div><h1>Evaluate the evidence</h1>
+<div class="goal"><b>Today's goal:</b> I can evaluate evidence and use plate tectonics to make and defend a claim about the ages of crustal rocks.</div>
+<div><b>Science practice:</b> Arguing from evidence &nbsp; <b>Crosscutting concept:</b> Patterns</div></div></header>
+<div class="bar"><div><span id="lab"></span><span class="track"><span class="fill" id="fill"></span></span></div></div>
+<main class="wrap">
+<div class="how"><h2>How this page works</h2><ol>
+<li>You work on your own today. Your teacher is helping students one at a time.</li>
+<li>Each part opens after the one before it. Read the part, then write in your notebook.</li>
+<li>"Write this" boxes are what you copy into your notebook. Your notebook pages are the same order as this page.</li>
+<li>"Try first" means write your own answer before you look at the check.</li>
+<li>A "Check" gives feedback right away. If you choose a wrong answer, read why, and try again.</li></ol>
+<p><b>Start here:</b> take Unit 2.3 CFA 2 in Canvas first. Then do your Support or Stretch practice. Open this page when you finish your practice.</p>
+<p><b>Suggested pacing:</b> Notes and diagram about 15 minutes. Evidence table about 10 minutes. CER about 10 minutes.</p></div>
+<section class="chunk">
+<span class="nb">Notebook: Notes</span><h2>Evaluating evidence</h2>
+<p><b>Evidence</b> is information that tests an explanation. Some evidence is stronger than other evidence.</p>
+<p>A <b>rebuttal</b> uses evidence to show that a counterclaim is weaker. A <b>counterclaim</b> is a claim that disagrees with yours.</p>
+<div class="write"><b class="t">Write this:</b> <ul><li>Strong evidence is measured data that fits one explanation and rules out others.</li><li>Plate tectonics explains seafloor ages, stripes, GPS motion, island chains, and matching fossils.</li><li>A rebuttal uses evidence to show a counterclaim is weaker.</li></ul></div>
+<div class="check"><div class="q">Check: Which is the strongest kind of evidence?</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. That is how you tell explanations apart.">Measured data that fits one explanation and rules out others</button>
+<button class="opt" data-ok="0" data-fb="An idea is not evidence unless it is backed by measurements.">An idea that sounds reasonable</button>
+<button class="opt" data-ok="0" data-fb="That kind of data cannot help you choose between explanations.">Data that fits every explanation equally well</button>
+</div><div class="fb"></div></div>
+<div class="check"><div class="q">Check: What does a rebuttal do?</div><div class="opts">
+<button class="opt" data-ok="1" data-fb="Yes. A rebuttal answers the other side with evidence.">Uses evidence to show a counterclaim is weaker</button>
+<button class="opt" data-ok="0" data-fb="A rebuttal answers the counterclaim. Repeating your claim does not.">Repeats your claim</button>
+<button class="opt" data-ok="0" data-fb="A rebuttal must respond to a counterclaim.">Lists facts without a claim</button>
+</div><div class="fb"></div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Diagram</span><h2>Label an island chain over a hotspot</h2>
+<p>A <b>hotspot</b> is a place where magma rises through a plate from deep in the mantle.</p>
+<p>Find the diagram in your notebook.</p>
+<p>Word bank: <b>hotspot, magma source, direction the plate moves, oldest island, youngest island</b>.</p>
+<div class="write-task"><div class="try">Try first</div> Label parts 1, 2, and 3 using the word bank.
+<button class="sm wrote" data-target="r1">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r1"><b>Check your labels.</b> Compare with your partner, or hold up your notebook when your teacher stops by.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Evidence cards</span><h2>Four kinds of evidence</h2>
+<p>Read all four cards. Your notebook has a table to fill in on the next part.</p>
+<p><ul><li><b>Seafloor ages:</b> youngest at ridges, oldest near trenches.</li><li><b>GPS:</b> North America and Europe move apart about 2.5 cm per year.</li><li><b>Hawaiian islands:</b> Kaua'i is about 5 million years old. The island of Hawai'i is under 1 million years old and still volcanic.</li><li><b>Matching fossils and rocks:</b> fossils of <i>Mesosaurus</i>, a freshwater reptile, are found in both South America and Africa.</li></ul></p>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Evaluate</span><h2>Which explanation fits?</h2>
+<p>Two explanations: <b>fixed continents</b> (continents stay in one place) or <b>moving plates</b>.</p>
+<p>Fill in the table in your notebook. For each kind of evidence, mark each explanation: supports, does not support, or cannot tell.</p>
+<div class="write-task"><div class="try">Try first</div> Complete the table. Explain one row in a sentence.
+<button class="sm wrote" data-target="r3">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r3"><b>Check.</b> Hold up your table when your teacher stops by, or compare with your partner. If you and your partner marked a row differently, find the sentence in the card that decides it. Evidence that fits one explanation and rules out the other is the strongest.</div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: CER</span><h2>CER: Make and defend a claim</h2>
+<p>Question: does plate tectonics explain the ages of crustal rocks? Use at least two kinds of evidence. Add a counterclaim (fixed continents) and a rebuttal.</p>
+<div class="write"><b class="t">Write this:</b> Claim, evidence, reasoning, counterclaim, rebuttal.</div>
+<div class="write-task"><div class="try">Try first</div> Write your CER in your notebook.
+<button class="sm wrote" data-target="r4">I wrote mine. Show me how to check it.</button>
+<div class="reveal" id="r4"><b>Check your CER.</b> Does yours have each of these?<ul><li>Claim: plate tectonics explains the ages of crustal rocks.</li><li>Evidence: at least two kinds of evidence from the cards, with numbers where you can.</li><li>Reasoning: moving plates make, move, and destroy crust, which explains the ages.</li><li>Counterclaim: continents are fixed.</li><li>Rebuttal: a piece of evidence that the fixed-continents idea cannot explain.</li></ul><p>Add anything that is missing, in a different color.</p></div></div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk">
+<span class="nb">Notebook: Summary</span><h2>Today in one sentence</h2>
+<p>Check: does your summary name the key idea and one piece of evidence?</p>
+<div class="write"><b class="t">Write this:</b> Write today's summary in your own words.</div>
+<div class="stuck">Stuck? Read the part again. Ask your partner. Then raise your hand and keep going with the next part.</div>
+<button class="go">Done. Next part</button>
+</section>
+<section class="chunk"><span class="nb">Checkpoint</span><h2>Show your teacher where you are</h2>
+<p>Look at your notebook. Is every box for today filled in? Choose the sentence that fits you best.</p>
+<div class="rate">
+<button class="sm" data-c="g" data-t="I got it. My notebook is complete.">I got it. My notebook is complete.</button>
+<button class="sm" data-c="y" data-t="I mostly got it. I have a question.">I mostly got it. I have a question.</button>
+<button class="sm" data-c="r" data-t="I am stuck. I need help.">I am stuck. I need help.</button></div>
+<div class="card" id="card" style="display:none"><div class="big"></div><p class="sub"></p></div>
+<p><b>Exit ticket</b> (weekly warm-up page): Which piece of evidence was strongest for you? Why?</p>
+<p>Then turn in today's notebook pages on Canvas. Nothing you chose on this page is saved or sent anywhere.</p></section>
+</main><footer>Unit 2.3 Age of the Earth · Day 5 · Ms. Boyles</footer>
+<script>
+(function(){
+var chunks=[].slice.call(document.querySelectorAll('section.chunk')),cur=0,firstTry=0,total=0,fill=document.getElementById('fill'),lab=document.getElementById('lab');
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function progress(){var done=chunks.filter(function(c){return c.dataset.done==='1';}).length;fill.style.width=(100*done/chunks.length)+'%';lab.textContent='Part '+Math.min(cur+1,chunks.length)+' of '+chunks.length;}
+function open(n){cur=n;chunks[n].classList.add('on');progress();setTimeout(function(){chunks[n].scrollIntoView({behavior:'smooth',block:'start'});},50);}
+function finish(c){c.dataset.done='1';var b=c.querySelector('.go');if(b){b.disabled=false;}}
+chunks.forEach(function(c,idx){
+  var go=c.querySelector('.go'),need=0;
+  c.querySelectorAll('.check').forEach(function(q){
+    need++;total++;var tries=0;var box=q;var opts=[].slice.call(q.querySelectorAll('.opt'));
+    var holder=q.querySelector('.opts');shuffle(opts).forEach(function(o){holder.appendChild(o);});
+    opts.forEach(function(o){o.addEventListener('click',function(){
+      if(q.dataset.solved==='1')return;tries++;
+      var fb=q.querySelector('.fb');fb.className='fb show '+(o.dataset.ok==='1'?'ok':'no');fb.innerHTML=o.dataset.fb;
+      if(o.dataset.ok==='1'){o.classList.add('right');q.dataset.solved='1';if(tries===1)firstTry++;
+        if(c.querySelectorAll('.check[data-solved="1"]').length===c.querySelectorAll('.check').length&&(!c.querySelector('.write-task')||c.dataset.wrote==='1'))go.disabled=false;}
+      else{o.classList.add('wrong');o.disabled=true;}
+    });});
+  });
+  c.querySelectorAll('.wrote').forEach(function(b){b.addEventListener('click',function(){
+    var r=document.getElementById(b.dataset.target);r.classList.add('show');b.style.display='none';c.dataset.wrote='1';
+    if(c.querySelectorAll('.check[data-solved="1"]').length===c.querySelectorAll('.check').length)go.disabled=false;
+  });});
+  if(go){var locked=c.querySelectorAll('.check').length>0||c.querySelectorAll('.wrote').length>0;go.disabled=locked;
+    go.addEventListener('click',function(){c.dataset.done='1';go.style.display='none';
+      if(idx+1<chunks.length)open(idx+1);progress();});}
+});
+document.querySelectorAll('.rate button').forEach(function(b){b.addEventListener('click',function(){
+  var card=document.getElementById('card');card.className='card '+b.dataset.c;
+  card.querySelector('.big').textContent=b.dataset.t;
+  card.querySelector('.sub').textContent='Checks right on the first try: '+firstTry+' of '+total+'. Show this screen to your teacher.';
+  card.style.display='block';});});
+open(0);
+})();
+</script></body></html>
