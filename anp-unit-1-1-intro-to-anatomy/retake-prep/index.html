@@ -392,7 +392,7 @@ start();
 
 /* ---------- Final retake prep add-on ---------- */
 function rtHash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase()}
-var RT_PASS=75,RT_VERS=10;
+var RT_PASS=80,RT_VERS=10;
 function rtStatus(){var R=CFG.retake,tot=0,ok=true,rows=[];
   LTS.forEach(function(l){var r=S.r[l.id];tot+=r[1];var pct=r[1]?Math.round(100*r[0]/r[1]):0,good=r[1]>=4&&pct>=RT_PASS;if(!good)ok=false;rows.push({id:l.id,c:r[0],n:r[1],pct:pct,good:good})});
   if(tot<R.min)ok=false;
@@ -400,7 +400,7 @@ function rtStatus(){var R=CFG.retake,tot=0,ok=true,rows=[];
   return {ok:ok,tot:tot,rows:rows,code:rtHash(key+'|'+R.salt)}}
 var _rtPlan=planBox;
 planBox=function(){var st=rtStatus(),h='<div class="panel" style="border:3px solid '+(st.ok?'#1a7f37':'#b45309')+'"><h2 style="margin-top:0">'+(st.ok?'Retake earned for Unit '+CFG.retake.unit+'!':'Earn your Unit '+CFG.retake.unit+' final retake')+'</h2>';
-  h+='<p>To earn it: reach <b>75% or higher</b> on every learning target, with at least 4 answers on each, and at least <b>'+CFG.retake.min+' answers</b> in all. Then copy your work into Canvas by <b>Thursday, Dec 17 at 11:59 PM</b>. The retake is on finals day, Friday, Dec 18.</p><p>Each question counts once. Your <b>most recent answer</b> counts, so you can use a hint and try again.</p><ul>';
+  h+='<p>To earn it: reach <b>Level 3 (80% or higher)</b> on every learning target, with at least 4 answers on each, and at least <b>'+CFG.retake.min+' answers</b> in all. Then copy your work into Canvas by <b>Thursday, Dec 17 at 11:59 PM</b>. The retake is on finals day, Friday, Dec 18.</p><p>Each question counts once. Your <b>most recent answer</b> counts, so you can use a hint and try again.</p><ul>';
   st.rows.forEach(function(x){h+='<li>'+(x.good?'✅':'⬜')+' <b>'+x.id+'</b>: '+(x.n?x.c+' of '+x.n+' right ('+x.pct+'%)':'not started')+(x.good?'':x.n<4?' · needs '+(4-x.n)+' more answers':' · needs '+RT_PASS+'%')+'</li>'});
   h+='<li>'+(st.tot>=CFG.retake.min?'✅':'⬜')+' Answers in all: <b>'+st.tot+' of '+CFG.retake.min+'</b></li></ul>';
   h+=st.ok?'<p><b>Next:</b> press <b>Copy my work</b> at the bottom and submit it in Canvas.</p>':'<p class="note">Every question counts toward your percent, so read the feedback and fix your misses.</p>';
@@ -409,7 +409,7 @@ planBox=function(){var st=rtStatus(),h='<div class="panel" style="border:3px sol
 var _rtWork=workText;
 workText=function(){var st=rtStatus(),t=_rtWork().split('\n');
   var add=['FINAL RETAKE PREP, UNIT '+CFG.retake.unit+': '+(st.ok?'EARNED':'NOT YET'),'Answers in all: '+st.tot+' (need '+CFG.retake.min+')','Version: '+verNum(S.ver)+' of '+RT_VERS+' (try '+(S.ver||1)+')'];
-  st.rows.forEach(function(x){add.push(x.id+': '+x.c+'/'+x.n+(x.good?' met (75%+)':' not yet'))});
+  st.rows.forEach(function(x){add.push(x.id+': '+x.c+'/'+x.n+(x.good?' level 3+':' not yet'))});
   add.push('Check code: '+st.code);add.push('');
   return t.slice(0,2).concat(add,t.slice(2)).join('\n')};
 
@@ -421,7 +421,7 @@ function verBox(st){var v=S.ver||1,n=verNum(v),cyc=Math.floor((v-1)/RT_VERS);
   var h='<div class="verBox" style="margin-top:10px;padding-top:10px;border-top:1px solid #d3dcd9"><p><b>Version '+n+' of '+RT_VERS+(cyc?' (round '+(cyc+1)+')':'')+'.</b> ';
   if(st.ok)return h+'You earned it with this version.</p></div>';
   var nx=verNum(v+1);
-  return h+'Not at 75% yet? You can start '+(nx===1?'over at version 1':'version '+nx)+'. It clears your score for this unit and gives you a fresh start. Questions you have not seen yet come first.'+(nx===1?' You have seen all 10 versions, so the questions start over.':'')+'</p><button class="go alt" onclick="verAsk(this)">Start '+(nx===1?'over at version 1':'version '+nx)+'</button></div>'}
+  return h+'Not at '+RT_PASS+'% yet? You can start '+(nx===1?'over at version 1':'version '+nx)+'. It clears your score for this unit and gives you a fresh start. Questions you have not seen yet come first.'+(nx===1?' You have seen all 10 versions, so the questions start over.':'')+'</p><button class="go alt" onclick="verAsk(this)">Start '+(nx===1?'over at version 1':'version '+nx)+'</button></div>'}
 function verAsk(btn){var b=btn.parentNode,nx=verNum((S.ver||1)+1);b.innerHTML='<p><b>Start version '+nx+' of '+RT_VERS+'?</b> Your score for this unit goes back to 0. This cannot be undone.</p><button class="go" onclick="verNew()">Yes, start fresh</button> <button class="go alt" onclick="home()">Keep my current version</button>'}
 function verNew(){var st=rtStatus(),v=S.ver||1;
   if(!S.hist)S.hist=[];S.hist.push({ver:v,tot:st.tot,rows:st.rows.map(function(x){return x.id+':'+x.c+'/'+x.n}),at:Date.now()});
