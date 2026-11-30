@@ -149,9 +149,12 @@ function newState(){var r={};LTS.forEach(function(l){r[l.id]=[0,0]});return {r:r
 function save(){if(!SKEY)return;try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}}
 function load(){S=newState();try{var o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o&&o.v===1){S.w=o.w||S.w;S.known=o.known||{};S.miss=o.miss||{};save()}else if(o&&o.v===2){S=o;if(!S.f)S.f={};if(!S.ver)S.ver=1;if(!S.hist)S.hist=[];if(!S.seen){S.seen={};Object.keys(S.f).forEach(function(k){S.seen[k.slice(k.indexOf(':')+1)]=1})}LTS.forEach(function(l){if(!S.r[l.id])S.r[l.id]=[0,0]})}}catch(e){}}
 /* path: which review style. Every answer counts toward a learning target. */
-function tally(sk,ok,path,key){if(key){if(!S.f)S.f={};if(S.f.hasOwnProperty(key)){save();return}S.f[key]=ok?1:0;if(!S.seen)S.seen={};S.seen[key.slice(key.indexOf(':')+1)]=1}var lt=ltOf(sk);S.r[lt][1]++;if(ok)S.r[lt][0]++;
-  if(!S.s[sk])S.s[sk]=[0,0];S.s[sk][1]++;if(ok)S.s[sk][0]++;
-  if(path){if(!S.pl[path])S.pl[path]={};if(!S.pl[path][lt])S.pl[path][lt]=[0,0];S.pl[path][lt][1]++;if(ok)S.pl[path][lt][0]++}
+/* Each question counts once. Its most recent answer is the one that counts: a retry after a hint replaces the earlier answer. */
+function tally(sk,ok,path,key){var lt=ltOf(sk),dn=1,dc=ok?1:0;
+  if(key){if(!S.f)S.f={};if(S.f.hasOwnProperty(key)){dn=0;dc=(ok?1:0)-S.f[key]}S.f[key]=ok?1:0;if(!S.seen)S.seen={};S.seen[key.slice(key.indexOf(':')+1)]=1}
+  S.r[lt][1]+=dn;S.r[lt][0]+=dc;
+  if(!S.s[sk])S.s[sk]=[0,0];S.s[sk][1]+=dn;S.s[sk][0]+=dc;
+  if(path){if(!S.pl[path])S.pl[path]={};if(!S.pl[path][lt])S.pl[path][lt]=[0,0];S.pl[path][lt][1]+=dn;S.pl[path][lt][0]+=dc}
   save()}
 function isWeak(sk){return !!(P&&P.weak[sk])}
 function choose(pool,n,key){if(S&&S.seen&&S.ver>1){var un=pool.filter(function(x){return !S.seen[x.t||x.q||x.title]});if(un.length>=n)pool=un;else if(un.length){var sn=shuf(pool.filter(function(x){return S.seen[x.t||x.q||x.title]}));return shuf(_choose0(un,un.length,key).concat(sn.slice(0,n-un.length)))}}return _choose0(pool,n,key)}
@@ -207,7 +210,7 @@ function home(){window.scrollTo(0,0);gmStop();
   h+='<div class="chips">'+focus.map(function(k){return '<span class="chip f">'+esc(SK[k].name)+'</span>'}).join('')+'</div>';
   var notes=focus.filter(function(k){return P.weak[k]!==true});
   if(notes.length)h+='<details><summary>What your '+esc(CFG.cfa)+' shows</summary><ul>'+notes.map(function(k){return '<li><b>'+esc(SK[k].name)+':</b> '+esc(P.weak[k])+'</li>'}).join('')+'</ul></details>';
-  h+='</div>'+planBox()+'<h2>Choose a way to review</h2><p class="note">Every path counts toward the table above. Only your first answer to each question counts. Hints and second tries help you learn, but they do not change your score. If a target is stuck, switch to a different style.</p><div class="cards">'+PATHS.map(pathCard).join('')+'</div>'+turnIn();
+  h+='</div>'+planBox()+'<h2>Choose a way to review</h2><p class="note">Every path counts toward the table above. Each question counts once, and your most recent answer is the one that counts. Use the hints, then try again. If a target is stuck, switch to a different style.</p><div class="cards">'+PATHS.map(pathCard).join('')+'</div>'+turnIn();
   app.innerHTML=h}
 function lvl(p){return p>=90?[4,'Exceeds']:p>=80?[3,'Mastered']:p>=60?[2,'Approaching']:[1,'Beginning']}
 function ptLT(lt){if(!P.took)return null;var c=0,n=0;Object.keys(SK).forEach(function(k){var x=SK[k];if(x.lt===lt&&x.q>=0){n++;if(P.q.charAt(x.q)==='1')c++}});return [c,n]}
@@ -397,10 +400,10 @@ function rtStatus(){var R=CFG.retake,tot=0,ok=true,rows=[];
   return {ok:ok,tot:tot,rows:rows,code:rtHash(key+'|'+R.salt)}}
 var _rtPlan=planBox;
 planBox=function(){var st=rtStatus(),h='<div class="panel" style="border:3px solid '+(st.ok?'#1a7f37':'#b45309')+'"><h2 style="margin-top:0">'+(st.ok?'Retake earned for Unit '+CFG.retake.unit+'!':'Earn your Unit '+CFG.retake.unit+' final retake')+'</h2>';
-  h+='<p>To earn it: reach <b>75% or higher</b> on every learning target, with at least 4 answers on each, and at least <b>'+CFG.retake.min+' answers</b> in all. Then copy your work into Canvas by <b>Thursday, Dec 17 at 11:59 PM</b>. The retake is on finals day, Friday, Dec 18.</p><p>Only your <b>first answer</b> to each question counts. If you see a question again, it is practice only.</p><ul>';
+  h+='<p>To earn it: reach <b>75% or higher</b> on every learning target, with at least 4 answers on each, and at least <b>'+CFG.retake.min+' answers</b> in all. Then copy your work into Canvas by <b>Thursday, Dec 17 at 11:59 PM</b>. The retake is on finals day, Friday, Dec 18.</p><p>Each question counts once. Your <b>most recent answer</b> counts, so you can use a hint and try again.</p><ul>';
   st.rows.forEach(function(x){h+='<li>'+(x.good?'✅':'⬜')+' <b>'+x.id+'</b>: '+(x.n?x.c+' of '+x.n+' right ('+x.pct+'%)':'not started')+(x.good?'':x.n<4?' · needs '+(4-x.n)+' more answers':' · needs '+RT_PASS+'%')+'</li>'});
   h+='<li>'+(st.tot>=CFG.retake.min?'✅':'⬜')+' Answers in all: <b>'+st.tot+' of '+CFG.retake.min+'</b></li></ul>';
-  h+=st.ok?'<p><b>Next:</b> press <b>Copy my work</b> at the bottom and submit it in Canvas.</p>':'<p class="note">Every first answer counts toward your percent, so slow down and read the feedback.</p>';
+  h+=st.ok?'<p><b>Next:</b> press <b>Copy my work</b> at the bottom and submit it in Canvas.</p>':'<p class="note">Every question counts toward your percent, so read the feedback and fix your misses.</p>';
   h+=verBox(st);
   return h+'</div>'+_rtPlan()};
 var _rtWork=workText;

@@ -51,7 +51,7 @@ ol.steps{margin:6px 0 0;padding-left:24px}ol.steps li{padding:2px 0}
 <li>Open the unit's prep page. Type your first and last name.</li>
 <li>Practice until every learning target is at <b>75% or higher</b>. You need at least 4 answers on each target and at least 20 answers in all.</li>
 <li>Not getting there? On the prep page, press <b>Start a new version</b>. It clears your score for that unit and gives you a fresh start, with questions you have not seen yet first. Each unit has 10 versions. After version 10 you can start over at version 1 as many times as you need.</li>
-<li>Only your <b>first answer</b> to each question counts. Hints and second tries help you learn, but they do not change your score.</li>
+<li>Each question counts once. Your <b>most recent answer</b> is the one that counts, so use the hints and try again.</li>
 <li>Press <b>Copy my work</b> on the prep page. Paste it into that unit's Final Retake Prep assignment in Canvas. Press Submit.</li>
 <li>Submit by <b>Thursday, Dec 17 at 11:59 PM</b>. On Dec 18, the retakes you earned show up in the Finals module.</li>
 </ol>
@@ -90,7 +90,7 @@ function status(U,name){
 function need(x){
   if(x.ok)return "";
   if(x.n<MIN_EACH)return " · needs "+(MIN_EACH-x.n)+" more answer"+(MIN_EACH-x.n===1?"":"s");
-  return " · needs "+LEVEL+"% (answer new questions right to raise it)";
+  return " · needs "+LEVEL+"% (fix your misses or answer new questions)";
 }
 function card(U,st,name){
   var cls=st.earned?"earned":st.started?"started":"";
@@ -100,7 +100,7 @@ function card(U,st,name){
   h+='<p class="small">'+st.done+' of '+st.checks+' checks done'+(st.started||st.ver>1?' · version '+((st.ver-1)%VERSIONS+1)+' of '+VERSIONS:'')+'</p><ul class="checks">';
   st.rows.forEach(function(x){h+='<li>'+(x.ok?"✅":"⬜")+' <b>'+x.id+'</b> '+esc(x.name)+': '+(x.n?x.c+" of "+x.n+" right ("+x.pct+"%)":"not started")+need(x)+'</li>'});
   h+='<li>'+(st.totOk?"✅":"⬜")+' <b>Answers in all:</b> '+st.tot+' of '+U.min+'</li></ul>';
-  if(st.old)h+='<p class="warn">Your earlier practice on this unit was saved before the first-answer rule. Open the prep page to start your count again.</p>';
+  if(st.old)h+='<p class="warn">Your earlier practice on this unit was saved before the new scoring rule. Open the prep page to start your count again.</p>';
   if(st.earned){
     h+='<p><b>Next:</b> open the prep page, press <b>Copy my work</b>, and submit it in Canvas by Thu, Dec 17 at 11:59 PM. Your teacher checks it. If you already submitted, you are set.</p>';
   }else if(st.started){
