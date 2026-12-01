@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ESS2-7 Stretch B: Argue from new evidence</title><style>
+:root{--bg:#f7f4ec;--ink:#1d2433;--blue:#2457c5;--muted:#5b6475;--gold:#fde9a8;--line:#e2dccb;--ok:#1f8a4c;--okbg:#e8f6ee;--no:#a33a1f;--nobg:#fdeee9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:19px;line-height:1.5}
+header{background:#fff;border-top:10px solid var(--blue);border-bottom:2px solid var(--line);padding:18px 20px 14px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.kick{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+h1{font-size:30px;line-height:1.15;margin:4px 0 8px}
+h2{font-size:24px;margin:0 0 8px;line-height:1.2}
+.goal{background:#eef2fb;border-radius:10px;padding:10px 14px;margin:10px 0}
+.how{border:2px solid var(--blue);border-radius:10px;background:#fff;padding:12px 16px;margin:16px 0}
+.how h2{font-size:20px;color:var(--blue)}
+.how ol{margin:6px 0 0;padding-left:24px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line);padding:6px 16px;font-size:15px;color:var(--muted)}
+.bar div{max-width:820px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.track{flex:1;height:10px;background:#e8e3d3;border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--blue);transition:width .3s}
+section.chunk{display:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0}
+section.chunk.on{display:block}
+.nb{display:inline-block;background:var(--gold);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:6px}
+.iftime{border-style:dashed}
+.write{border:3px dashed var(--blue);border-radius:12px;padding:8px 16px;margin:12px 0;background:#fbfcff}
+.write b.t{color:var(--blue)}
+.write ul{margin:6px 0;padding-left:24px}
+.try{display:inline-block;border:3px solid var(--ink);border-radius:8px;padding:0 10px;font-weight:800;font-size:16px;margin:6px 0}
+table{border-collapse:collapse;margin:8px 0;font-size:17px;display:block;overflow-x:auto}
+th,td{border:2px solid var(--line);padding:4px 10px;text-align:left}th{background:#eef2fb}
+.q{margin:14px 0 6px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #b9c3dc;border-radius:10px;padding:10px 14px;margin:8px 0;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.fb{margin:6px 0 10px;padding:8px 12px;border-radius:8px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}.fb.no{background:var(--nobg);border-left:6px solid var(--no)}
+button.go,button.sm{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 8px 4px 0}
+button.go:disabled{background:#aab4cc;cursor:not-allowed}
+button.sm{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.reveal{display:none;border-left:8px solid var(--ok);background:var(--okbg);border-radius:8px;padding:8px 14px;margin:10px 0}
+.reveal.show{display:block}
+.reveal ul{margin:4px 0;padding-left:22px}
+.stuck{font-size:16px;color:var(--muted);border-top:1px dashed var(--line);margin-top:12px;padding-top:6px}
+.bank{background:#f4f1e6;border-radius:8px;padding:6px 12px;font-size:17px;margin:8px 0}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+.card{border:6px solid var(--blue);border-radius:16px;padding:18px;text-align:center;margin:12px 0;background:#fff}
+.card .big{font-size:34px;font-weight:800;line-height:1.2}
+.card.g{border-color:var(--ok);background:var(--okbg)}.card.y{border-color:#c8940a;background:#fff6dc}.card.r{border-color:var(--no);background:var(--nobg)}
+.rate button{display:block;width:100%;margin:8px 0}
+footer{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:520px){body{font-size:18px}h1{font-size:25px}section.chunk{padding:12px 12px}}
+@media print{.bar,button.go,button.sm{display:none}section.chunk{display:block!important;break-inside:avoid}}
+
+.facts{background:#fff;border-left:8px solid var(--blue);padding:6px 14px;margin:10px 0;border-radius:6px}
+.facts p{margin:8px 0}
+.step h3{font-size:21px;margin:18px 0 6px;color:var(--blue)}
+.yours{background:var(--gold);border-radius:8px;padding:8px 12px;margin:10px 0;font-weight:600}
+label.ev{display:block;border:2px solid #b9c3dc;border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer;background:#fff}
+label.ev input{margin-right:10px;transform:scale(1.3)}
+label.ev.sel{border-color:var(--blue);background:#eef2fb}
+textarea{width:100%;min-height:150px;font:inherit;border:3px solid var(--blue);border-radius:10px;padding:10px;margin:8px 0}
+.fin ol li{margin:6px 0}
+.hintbtn{background:#fff;border:2px solid var(--muted);color:var(--muted);border-radius:8px;padding:4px 12px;font:inherit;font-size:16px;cursor:pointer;margin:4px 0}
+.hint{display:none;background:#f4f1e6;border-radius:8px;padding:6px 12px;margin:6px 0}
+.hint.show{display:block}
+.chk{background:#fff6dc;border:2px dashed #c8940a;padding:6px 14px;border-radius:8px}
+.todo{background:#fff6dc;font-size:.85em;padding:0 4px;border-radius:4px}
+.sumbox{border:2px solid #000;padding:10px 14px;margin:12px 0;background:#fff}
+.nm input{font:inherit;border:0;border-bottom:2px solid var(--ink);width:200px;background:transparent}
+#printarea{display:none}
+@media print{
+ body>*{display:none!important}
+ body>#printarea{display:block!important;color:#000;background:#fff;font-size:12pt;font-family:Arial,sans-serif}
+ #printarea .sumbox{border:1px solid #000;break-inside:avoid}
+ #printarea textarea{display:none}
+}
+</style></head><body>
+<header><div class="wrap"><div class="kick">Living Earth GATE · Unit 2.3 Changing Earth, Changing Life · CFA B Stretch practice</div><h1>ESS2-7 Stretch B: Argue from new evidence</h1>
+<div class="goal"><b>Learning targets</b><table><tr><td>ESS2-7.3</td><td>I can write an argument, with evidence, that Earth's systems and life have changed together over time.</td></tr><tr><td>ESS2-7.4</td><td>I can combine several kinds of evidence into one strong argument about Earth and life.</td></tr></table></div></div></header>
+<div class="bar"><div><span id="lab"></span><span class="track"><span class="fill" id="fill"></span></span></div></div>
+<main class="wrap"><div class="how"><h2>How this page works</h2><p>You will argue from new cases that were not taught in class. In Case 2, you also answer a counterclaim, which is a claim that disagrees with yours.</p><p>You choose answers in Steps 1 to 3, and you write in Step 4. If you choose a wrong answer, read the feedback and try again. The cases are new. You did not see them in class.</p><ol><li><b>Step 1, Claim.</b> A claim is your answer to the question. Pick the best answer.</li><li><b>Step 2, Evidence.</b> Evidence is a fact from the case that backs up your claim. Pick every fact that supports your claim.</li><li><b>Step 3, Reasoning.</b> Reasoning is the science idea that explains why the evidence supports the claim. Pick the best explanation.</li><li><b>Step 4, Write it.</b> You write your own answer in the box. Then you check it against a list.</li></ol>
+<p>Your answers are not saved or sent anywhere. At the end you make a PDF to turn in.</p></div>
+<div id="main"></div></main><div id="printarea"></div>
+<footer>Unit 2.3 Changing Earth, Changing Life · CFA B Stretch</footer>
+<script id="data" type="application/json">{"title": "ESS2-7 Stretch B: Argue from new evidence", "level": "Stretch", "cfa": "B", "hints": false, "cases": [{"title": "Case 1: Land plants spread", "scenario": ["Each fact is labeled with its kind."], "facts": ["<b>Fossil fact.<\/b> The oldest fossils of land plants are more than 400 million years old. Later rocks hold fossils of plants with roots and of trees.", "<b>Rock fact.<\/b> Rocks formed after land plants spread hold coal. Coal is made from plant remains.", "<b>Rock fact.<\/b> Ancient soils with root traces appear in rocks formed after land plants spread.", "<b>Process fact.<\/b> Plant roots break rock apart and hold soil in place on slopes."], "question": "Did land plants and Earth's surface change together?", "claims": [["Yes. Land plants changed rock and soil, and the changed land allowed more kinds of plants to spread.", true, "Yes. It names change in both directions."], ["No. Land plants appeared, and the land stayed exactly the same.", false, "Roots break rock and hold soil. The land changed."], ["Yes. Soil formed first, so plants had no effect on the land.", false, "The evidence shows root traces and plant remains in the rock record."], ["No. Plants changed the land, but this did not help any later life.", false, "Soil let more plants root."]], "claim_hint": "", "evidence_prompt": "Pick the strongest evidence. Include at least two different kinds of evidence (fossil, rock, process).", "evidence": [["Fossil fact: Fossils of plants with roots, and then trees, appear in later rocks.", true, "Yes. This shows plants changed over time."], ["Rock fact: Rocks formed after land plants spread hold coal made from plant remains.", true, "Yes. This shows plants became part of the rock record."], ["Rock fact: Ancient soils with root traces appear after plants spread.", true, "Yes. This shows plants and soil changed together."], ["Process fact: Roots break rock apart and hold soil in place.", true, "Yes. This shows how plants changed the land."], ["Some plants today live in deserts.", false, "This is true, but it does not show change over time."]], "evidence_hint": "", "reasoning_prompt": "Which reasoning explains why the evidence supports your claim?", "reasoning": [["Fossil evidence shows plants changing. Rock evidence shows plant remains and soils in layers. Process evidence explains how roots change rock and soil. Three kinds of evidence agree, so the claim is strong.", true, "Yes. It combines kinds of evidence and says why they agree."], ["There are several facts, so the claim is true.", false, "The number of facts does not explain how they support the claim."], ["Plants need water, so they changed the land.", false, "Needing water does not show a change to the land."], ["Coal is black, so it came from plants.", false, "Color does not show where coal came from."]], "reasoning_hint": "", "write_prompt": "Write your full argument in 3 or 4 sentences: your claim, two pieces of evidence of different kinds, and your reasoning.", "write_check": ["Claim: land plants and Earth's surface changed together.", "Evidence of two kinds, for example a fossil fact and a rock or process fact.", "Reasoning: why different kinds of evidence that agree make a stronger argument."]}, {"title": "Case 2: Answer a counterclaim", "scenario": ["A student makes this counterclaim: \"Oxygen in Earth's oceans and air rose only because of volcanoes and rocks. Living things were not needed.\"", "You will argue against it. A counterclaim is a claim that disagrees with yours."], "facts": ["<b>Observation A.<\/b> Layered rocks built by mats of microbes are found in rocks more than 3 billion years old. Some of these microbes use photosynthesis.", "<b>Observation B.<\/b> Photosynthesis releases oxygen.", "<b>Observation C.<\/b> Banded iron formations show iron turned to rust in ancient oceans, where oxygen reacted with iron.", "<b>Observation D.<\/b> Volcanoes release gases. Some volcanic gases, such as hydrogen sulfide, react with oxygen and use it up."], "question": "What is the strongest response to the counterclaim?", "claims": [["Living things were needed. Photosynthesis releases oxygen, and microbes that use it left evidence in very old rocks.", true, "Yes. It names a source of oxygen that fits the evidence."], ["The student is wrong because volcanoes do not exist.", false, "Volcanoes do exist. A rebuttal must use evidence."], ["The student is correct, because rocks hold oxygen.", false, "Rocks hold oxygen, but the case shows a living source too."], ["Photosynthesis uses oxygen, so life took oxygen from the air.", false, "Photosynthesis releases oxygen. It does not use it up."]], "claim_hint": "", "evidence_prompt": "Pick the evidence that best weakens the counterclaim.", "evidence": [["Layered rocks built by microbe mats are found in very old rocks, and some of these microbes use photosynthesis.", true, "Yes. This shows living things that release oxygen were present."], ["Photosynthesis releases oxygen.", true, "Yes. This is the process that links life to oxygen."], ["Some volcanic gases, such as hydrogen sulfide, react with oxygen and use it up.", true, "Yes. This weakens the idea that volcanoes added the oxygen."], ["Banded iron formations are layered.", false, "This is true, but layers alone do not weaken the counterclaim."], ["Many animals today breathe oxygen.", false, "This is true. It does not show where oxygen came from."]], "evidence_hint": "", "reasoning_prompt": "Which reasoning best answers the counterclaim?", "reasoning": [["Some volcanic gases use oxygen up. Photosynthesis puts oxygen in. Microbes that use photosynthesis lived in the right oceans, so life is a more likely source than volcanoes.", true, "Yes. It compares both sources and uses the evidence."], ["The counterclaim is not interesting, so it is wrong.", false, "A rebuttal needs evidence. Interest is not evidence."], ["Both volcanoes and life released oxygen equally.", false, "The evidence does not say this."], ["Banded iron formations are made of iron, so oxygen is not important.", false, "Iron rusts when oxygen is present. The rust layers show oxygen."]], "reasoning_hint": "", "write_prompt": "Write 3 sentences. State your rebuttal, give two pieces of evidence, and explain why they weaken the counterclaim.", "write_check": ["Rebuttal: life, through photosynthesis, was a source of oxygen.", "Evidence: microbe-built layers from photosynthetic microbes, and the fact that photosynthesis releases oxygen. Or: some volcanic gases use oxygen up.", "Reasoning: a source that releases oxygen explains the rust, and a source that removes oxygen does not."]}]}</script><script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var main=document.getElementById('main'),fill=document.getElementById('fill'),lab=document.getElementById('lab');
+var state=D.cases.map(function(){return {claim:'',ev:[],reason:'',text:'',tries:0};});
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e;}
+function mark(s){return s.replace(/\[check[^\]]*\]/g,function(m){return '<span class="todo">'+m+'</span>';});}
+function plain(s){return s.replace(/<[^>]+>/g,'').replace(/\s*\[check[^\]]*\]/g,'');}
+function hint(parent,text){if(!D.hints||!text)return;var b=el('button','hintbtn','Need a hint?');var h=el('div','hint',text);b.onclick=function(){h.classList.toggle('show');};parent.appendChild(b);parent.appendChild(h);}
+function setBar(i,n){lab.textContent='Case '+Math.min(i+1,D.cases.length)+' of '+D.cases.length;fill.style.width=(100*i/D.cases.length)+'%';}
+function choose(parent,items,onRight){
+  var box=el('div');var tries=0;
+  shuffle(items).forEach(function(it){var b=el('button','opt',mark(it[0]));
+    b.onclick=function(){tries++;fb.className='fb show '+(it[1]?'ok':'no');fb.innerHTML=it[2];
+      if(it[1]){b.classList.add('right');[].forEach.call(box.querySelectorAll('button'),function(x){x.disabled=true;});onRight(it[0],tries);}
+      else{b.classList.add('wrong');b.disabled=true;}};box.appendChild(b);});
+  var fb=el('div','fb');parent.appendChild(box);parent.appendChild(fb);
+}
+function runCase(i){
+  var c=D.cases[i],s=state[i];setBar(i);
+  var sec=el('section','chunk on');main.appendChild(sec);
+  sec.appendChild(el('h2',null,c.title));
+  c.scenario.forEach(function(p){sec.appendChild(el('p',null,mark(p)));});
+  var f=el('div','facts');c.facts.forEach(function(x){f.appendChild(el('p',null,mark(x)));});sec.appendChild(f);
+  var st1=el('div','step');st1.appendChild(el('h3',null,'Step 1, Claim. Choose the best answer to this question: '+c.question));
+  hint(st1,c.claim_hint);sec.appendChild(st1);
+  choose(st1,c.claims,function(txt){s.claim=txt;
+    st1.appendChild(el('div','yours','Your claim: '+plain(txt)));
+    var st2=el('div','step');sec.appendChild(st2);
+    st2.appendChild(el('h3',null,'Step 2, Evidence. '+c.evidence_prompt));
+    st2.appendChild(el('div','yours','Your claim: '+plain(txt)));
+    hint(st2,c.evidence_hint);
+    var wrap=el('div');st2.appendChild(wrap);var labs=[];
+    shuffle(c.evidence.map(function(e,k){return k;})).forEach(function(k){var e=c.evidence[k];
+      var l=el('label','ev');var cb=document.createElement('input');cb.type='checkbox';cb.dataset.k=k;
+      cb.onchange=function(){l.classList.toggle('sel',cb.checked);};l.appendChild(cb);l.appendChild(document.createTextNode(plain(e[0])));wrap.appendChild(l);labs.push(cb);});
+    var btn=el('button','go','Check my evidence');var fb2=el('div','fb');st2.appendChild(btn);st2.appendChild(fb2);
+    btn.onclick=function(){var msgs=[],ok=true,missing=0;
+      labs.forEach(function(cb){var e=c.evidence[+cb.dataset.k];
+        if(cb.checked&&!e[1]){ok=false;msgs.push('<b>Not this one:</b> '+plain(e[0])+' '+e[2]);}
+        if(!cb.checked&&e[1]){ok=false;missing++;}});
+      if(ok){fb2.className='fb show ok';fb2.innerHTML='All of your evidence supports your claim, and you found every supporting fact.';
+        s.ev=labs.filter(function(cb){return cb.checked;}).map(function(cb){return plain(c.evidence[+cb.dataset.k][0]);});
+        btn.disabled=true;labs.forEach(function(cb){cb.disabled=true;});step3();}
+      else{if(missing)msgs.push('You are missing '+missing+' fact'+(missing>1?'s':'')+' that support your claim. Read the case again.');
+        fb2.className='fb show no';fb2.innerHTML=msgs.join('<br>');}};
+    function step3(){var st3=el('div','step');sec.appendChild(st3);
+      st3.appendChild(el('h3',null,'Step 3, Reasoning. '+c.reasoning_prompt));
+      st3.appendChild(el('div','yours','Your claim: '+plain(txt)));hint(st3,c.reasoning_hint);
+      choose(st3,c.reasoning,function(rt){s.reason=plain(rt);
+        if(c.write_prompt){step4();}else{next();}});}
+    function step4(){var st4=el('div','step');sec.appendChild(st4);
+      st4.appendChild(el('h3',null,'Step 4, Write it. '+c.write_prompt));
+      var ta=el('textarea');st4.appendChild(ta);
+      var b=el('button','sm','I wrote mine. Show me how to check it.');var r=el('div','reveal');
+      r.innerHTML='<b>Check your writing. Did you include each of these?</b><ul>'+c.write_check.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><p>Add anything you missed. Then press Next.</p>';
+      b.onclick=function(){s.text=ta.value;r.classList.add('show');b.style.display='none';next();};
+      st4.appendChild(b);st4.appendChild(r);}
+    function next(){var last=i===D.cases.length-1;var b=el('button','go',last?'Finish':'Next case');
+      b.onclick=function(){b.style.display='none';[].forEach.call(sec.querySelectorAll('textarea'),function(t){s.text=t.value;});if(last)finish();else{setBar(i+1);runCase(i+1);}};
+      sec.appendChild(b);b.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+}
+function summaryText(name,per){
+  var t=D.title+'\nName: '+name+'  Period: '+per+'\n';
+  D.cases.forEach(function(c,i){var s=state[i];t+='\n'+c.title+'\nClaim: '+plain(s.claim)+'\nEvidence:\n'+s.ev.map(function(e){return '- '+e;}).join('\n')+'\nReasoning: '+s.reason+'\n';if(c.write_prompt)t+='My writing: '+(s.text||'')+'\n';});
+  return t;}
+function finish(){
+  fill.style.width='100%';lab.textContent='Finished';
+  var sec=el('section','chunk on fin');main.appendChild(sec);
+  sec.innerHTML='<h2>You finished. Turn it in.</h2><p class="nm">Name: <input id="nm"> Period: <input id="pd" style="width:60px"></p>'+
+  '<p>Type your name and period first. Then follow these steps in order.</p><ol>'+
+  '<li>Press <b>Save as PDF</b> below. A print window opens.</li>'+
+  '<li>Find <b>Destination</b>. Choose <b>Save as PDF</b>. Do not choose a printer.</li>'+
+  '<li>Press <b>Save</b>. Save the file in Downloads with a name you can find, such as "ESS2-7 '+D.level+' '+D.cfa+'".</li>'+
+  '<li>Go back to the assignment on Canvas. Press <b>Start Assignment</b> (or <b>New Attempt</b>), then <b>Upload File</b>.</li>'+
+  '<li>Choose your PDF from Downloads. Press <b>Submit Assignment</b>.</li>'+
+  '<li>Check that Canvas says <b>Submitted</b>.</li></ol>'+
+  '<button class="go" id="pdf">Save as PDF</button>'+
+  '<p>If <b>Save as PDF</b> does not work, press <b>Copy my writing</b>. Paste into a new Google Doc (Ctrl + V). Choose File, then Download, then PDF document (.pdf). Upload that PDF.</p>'+
+  '<button class="sm" id="cp">Copy my writing</button><span id="cpmsg"></span>';
+  sec.querySelector('#pdf').onclick=function(){
+    var pa=document.getElementById('printarea');pa.innerHTML='';
+    pa.appendChild(el('p',null,'<small>Living Earth GATE · Unit 2.3 Changing Earth, Changing Life</small>'));
+    pa.appendChild(el('h1',null,html(D.title)));
+    pa.appendChild(el('p',null,'Name: '+html(document.getElementById('nm').value||'____________________')+' &nbsp; Period: '+html(document.getElementById('pd').value||'_____')+' &nbsp; Date: __________'));
+    D.cases.forEach(function(c,i){var s=state[i];var b=el('div','sumbox');
+      b.innerHTML='<b>'+html(c.title)+'</b><p><b>Claim:</b> '+html(plain(s.claim))+'</p><p><b>Evidence:</b></p><ul>'+s.ev.map(function(e){return '<li>'+html(e)+'</li>';}).join('')+'</ul><p><b>Reasoning:</b> '+html(s.reason)+'</p>'+(c.write_prompt?'<p><b>My writing:</b></p><p style="white-space:pre-wrap">'+html(s.text||'')+'</p>':'');
+      pa.appendChild(b);});
+    window.print();};
+  sec.querySelector('#cp').onclick=function(){var t=summaryText(document.getElementById('nm').value,document.getElementById('pd').value);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('cpmsg').textContent=' Copied.';},function(){document.getElementById('cpmsg').textContent=' Copy did not work. Select the text on this page by hand.';});};
+  sec.scrollIntoView({behavior:'smooth'});
+}
+function html(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+runCase(0);
+})();
+</script></body></html>
