@@ -31,7 +31,8 @@ a{color:#1d3a9a;font-weight:bold}
 <li>Open your practice test results in Canvas. You can see which questions you missed.</li>
 <li>Tick every question where you did not get the full point. A partly right answer counts as missed.</li>
 <li>Press <b>Show my stations</b>. The page puts the station you need most first.</li>
-<li>Work through the stations in order. Nothing is turned in. Your ticks on this page are not saved.</li></ul></div>
+<li>Work through the stations in order.</li>
+<li>When you finish, press <b>Save as PDF</b> at the bottom. Turn in the PDF on Canvas. Your ticks on this page are not saved, so save the PDF before you leave.</li></ul></div>
 <div class="card"><form id="f">
 <fieldset><legend>Glands and hormones (LT 3.7.1)</legend>
 <label class="q"><input type="checkbox" data-lt="1">Question 1: pituitary and thyroid</label>
@@ -48,6 +49,17 @@ a{color:#1d3a9a;font-weight:bold}
 <button type="button" id="go">Show my stations</button>
 </form></div>
 <div id="out" class="hidden" aria-live="polite"></div>
+<section class="card hidden" id="fin"><h2>Finish: save your page and turn it in</h2>
+<ol>
+<li>Press <b>Save as PDF</b> below. A print window opens.</li>
+<li>Find <b>Destination</b>. Choose <b>Save as PDF</b>. Do not choose a printer.</li>
+<li>Press <b>Save</b>. Save the file in Downloads with a name you can find.</li>
+<li>Go back to the assignment on Canvas. Press <b>Start Assignment</b> (or <b>New Attempt</b>), then <b>Upload File</b>.</li>
+<li>Choose your PDF from Downloads. Press <b>Submit Assignment</b>.</li>
+<li>Check that Canvas says <b>Submitted</b>.</li>
+</ol>
+<button type="button" id="pdf" class="noprint">Save as PDF</button>
+</section>
 <script>
 var LTS={1:{name:"Glands and hormones",code:"LT 3.7.1",base:"lt1"},2:{name:"How hormones reach target cells",code:"LT 3.7.2",base:"lt2"},3:{name:"Feedback and hormone imbalance",code:"LT 3.7.3",base:"lt3"}};
 function page(base,kind){return "../"+base+"-"+kind+"/";}
@@ -71,6 +83,8 @@ document.getElementById("go").onclick=function(){
     d.appendChild(ol); out.appendChild(d);
   });
   var g=document.createElement("p"); g.innerHTML='Still have time? Open the <a href="../unit-review-general/" target="_blank" rel="noopener">review for everyone</a>.'; out.appendChild(g);
+  document.getElementById("fin").className="card";
   out.scrollIntoView({behavior:"smooth"});
 };
+document.getElementById("pdf").onclick=function(){window.print();};
 </script></main></body></html>
