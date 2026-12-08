@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Day 2: How Hormones Act: Inside or on the Cell (Teacher deck (answer keys: press K))</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:ital,wght@1,500;1,600&display=swap"><style>/* Shared slide-deck style for Unit 2.5 Muscular System lesson decks.
+   Matches the "NotebookLM Lesson - Student Slides" house style already used
+   in Michelle's GATE and AP Biology courses (Canvas Files). Do not fork this
+   file per day; edit here so every day stays consistent. */
+body { margin: 0; }
+a { color: #2b50c8; } a:hover { color: #1e3da3; }
+.slide { width: 1280px; height: 720px; box-sizing: border-box; position: relative;
+  background: #faf9f6; color: #161821; overflow: hidden;
+  font-family: 'Archivo', Arial, Helvetica, sans-serif; padding: 58px 72px 70px; }
+.topline { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: #2b50c8; }
+.num { position: absolute; top: 30px; right: 60px; font-size: 100px; font-weight: 800;
+  color: rgba(43,80,200,0.09); line-height: 1; }
+.kicker { font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase;
+  font-weight: 800; color: #2b50c8; margin: 0 0 12px; }
+h1 { font-size: 62px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 18px; }
+h2 { font-size: 44px; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 22px; }
+p { font-size: 21px; line-height: 1.45; margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px 24px; padding: 0; }
+li { font-size: 21px; line-height: 1.45; margin-bottom: 10px; }
+.saylabel { font-size: 12px; letter-spacing: 0.22em; font-weight: 800; color: #2e8b3d; margin: 18px 0 4px; }
+.say { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-style: italic;
+  font-size: 24px; line-height: 1.45; color: #1e5c2c; margin: 0 0 10px; }
+.dobox { background: #eef2fc; border: 1px solid #ccd5f1; border-radius: 10px;
+  padding: 14px 18px; margin: 16px 0; }
+.dolabel { font-size: 12px; letter-spacing: 0.22em; font-weight: 800; color: #2b50c8; margin: 0 0 4px; }
+.dobox p { margin: 0; font-size: 21px; }
+.prompt { font-family: Consolas, 'Courier New', monospace; font-size: 20px; line-height: 1.4;
+  background: #161821; color: #f4f5f8; padding: 15px 20px; border-radius: 8px; margin: 14px 0; }
+.chips { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+.chip { border: 1.5px solid #d6dae6; border-radius: 999px; padding: 8px 18px;
+  font-size: 17px; background: #ffffff; }
+.chip b { color: #2b50c8; font-weight: 800; }
+.chip.no { border-color: #e3b3b3; background: #fdf1f1; color: #8a2b2b; }
+.chip.no b { color: #b23a3a; }
+.chip.yes { border-color: #b9dcc2; background: #eef8f1; color: #1e5c2c; }
+.chip.yes b { color: #2e8b3d; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th { text-align: left; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #2b50c8; border-bottom: 2px solid #2b50c8; padding: 8px 14px 8px 0; }
+td { font-size: 19px; line-height: 1.4; border-bottom: 1px solid #e4e6ee;
+  padding: 10px 14px 10px 0; vertical-align: top; }
+.cols { display: flex; gap: 44px; }
+.col { flex: 1; min-width: 0; }
+.note { font-size: 17px; color: #6a6f7d; }
+.apflag { font-size: 19px; font-weight: 600; color: #1e5c2c; margin-top: 12px; }
+.foot { position: absolute; bottom: 20px; left: 72px; right: 72px; display: flex;
+  justify-content: space-between; font-size: 13px; letter-spacing: 0.08em; color: #9195a1; }
+.bignum { font-size: 44px; font-weight: 800; color: #2b50c8; line-height: 1; }
+.demo { position: absolute; top: 54px; right: 72px; background: #2e8b3d; color: #ffffff;
+  font-weight: 800; letter-spacing: 0.14em; font-size: 15px; text-transform: uppercase;
+  padding: 10px 18px; border-radius: 8px; }
+.steps { display: flex; flex-direction: column; gap: 16px; margin: 18px 0; }
+.step { display: flex; gap: 20px; align-items: flex-start; }
+.stepn { font-size: 34px; font-weight: 800; color: #2b50c8; min-width: 46px; line-height: 1.1; }
+.stept { font-size: 24px; line-height: 1.45; }
+.bigp { font-size: 30px; line-height: 1.5; max-width: 1020px; }
+.term { color: #2b50c8; font-weight: 700; }
+.diagram { max-width: 100%; max-height: 340px; display: block; margin: 0 auto; border-radius: 8px; background: #fff; }
+.diagram.svg { padding: 10px; border: 1px solid #e4e6ee; }
+.credit { font-size: 13px; color: #9195a1; text-align: center; margin-top: 6px; }
+/* Part slides: text on the left, scientific figure on the right */
+.partcols { display: flex; gap: 36px; align-items: flex-start; }
+.partcols .ptext { flex: 0 0 470px; }
+.partcols .ptext .bigp { font-size: 27px; }
+.partcols .pfig { flex: 1; min-width: 0; }
+.pimg { display: block; max-width: 100%; max-height: 452px; margin: 0 auto; border: 1px solid #e4e6ee;
+  border-radius: 8px; background: #ffffff; }
+.lookfor { background: #fff8e6; border: 1px solid #f0d9a0; border-radius: 10px; padding: 12px 16px; margin: 14px 0 0; }
+.lookfor .dolabel { color: #9a6a00; }
+.lookfor p { margin: 0; font-size: 19px; }
+/* Lab slides */
+.labtag { display: inline-block; background: #2b50c8; color: #fff; font-weight: 800; letter-spacing: 0.14em;
+  font-size: 15px; text-transform: uppercase; padding: 8px 14px; border-radius: 8px; margin-right: 8px; }
+.swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 10px 0 0; }
+.sw { display: flex; align-items: center; gap: 10px; font-size: 19px; }
+.sw i { display: inline-block; width: 26px; height: 26px; border-radius: 6px; border: 1.5px solid rgba(0,0,0,0.25); flex: 0 0 26px; }
+.keylist { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 8px 0 0; }
+.keylist div { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.keylist b { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #2b50c8; color: #2b50c8;
+  align-items: center; justify-content: center; font-size: 13px; flex: 0 0 24px; }
+.keylist i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.25); flex: 0 0 16px; }
+table.ex td { font-size: 15px; line-height: 1.3; padding: 5px 10px 5px 0; }
+table.ex th { font-size: 12px; padding: 5px 10px 5px 0; }
+table.ex td:first-child { font-weight: 700; }
+table.blank td { height: 22px; font-size: 16px; line-height: 1.3; padding: 5px 12px 5px 0; }
+table.blank th { font-size: 12px; padding: 5px 12px 5px 0; }
+table.blank td.fill { color: #2b50c8; }
+
+html, body { height: 100%; background: #16181f; }
+.stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.frame { width: 1280px; height: 720px; transform-origin: center center; box-shadow: 0 12px 60px rgba(0,0,0,0.5); }
+.frame .slide { display: none; }
+.frame .slide.active { display: block; }
+.nav { position: fixed; bottom: 14px; right: 18px; z-index: 5;
+  font-family: 'Archivo', Arial, sans-serif; color: #8b90a0; font-size: 14px; }
+.nav button { background: #2b50c8; color: #ffffff; border: 0; border-radius: 6px;
+  padding: 6px 14px; font-size: 14px; cursor: pointer; margin-left: 8px; }
+
+.tkey { display:none; position:absolute; left:48px; right:48px; bottom:64px; z-index:9; background:#ffffff; border:4px solid #2b50c8; border-radius:14px; padding:14px 22px 16px; font:600 26px/1.35 'Archivo', Arial, sans-serif; color:#161821; box-shadow:0 6px 24px rgba(0,0,0,.18); }
+.tkey.shown { display:block; }
+.tkey .tlabel { display:block; color:#2b50c8; font:800 15px 'Archivo', Arial, sans-serif; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
+.rv { visibility: hidden; } .rv.rvshown { visibility: visible; } /* reveal one at a time */
+
+figure.real{margin:6px 16px 6px 0;display:inline-block;vertical-align:top;max-width:540px} figure.real img{max-height:300px;max-width:540px;border:1px solid #000;display:block}
+figure.real figcaption{font-size:15px;margin-top:4px} .cred{color:#555;font-size:13px}
+.imgwait{width:540px;height:280px;border:2px dashed #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:18px;padding:10px;box-sizing:border-box}
+</style></head><body><div class="stage"><div class="frame"><section class="slide active"><div class="topline"></div><div class="num">1</div><div class="kicker">UNIT 3.7 · DAY 2</div><h2>How Hormones Act: Inside or on the Cell</h2><div class="dobox"><div class="dolabel">DIRECTIONS</div><p>Goal. I can tell where a hormone&#x27;s receptor is and how fast the hormone acts.</p></div>
+<ul><li>Science practice: developing and using models. A model is a drawing that shows how something works.</li></ul>
+<p class="note">Notebook: Unit 3.7, Day 2 page. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>1 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">2</div><div class="kicker">WARM-UP · 5 MINUTES</div><h2>Warm-up: Review Day 1</h2><div class="dobox"><div class="dolabel">WRITE IN YOUR NOTEBOOK</div><p>Without looking at your notes, write what a hormone, a target cell, and a receptor are.</p></div>
+<div class="dobox"><div class="dolabel">DIRECTIONS</div><p>Try first. Then check your Day 1 notes and fix anything you missed.</p></div>
+<div class="saylabel">SAY / DO (TEACHER)</div><p class="say">Walk the room. Do not give answers yet. Collect one definition from a volunteer. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="tkey"><span class="tlabel">Answer key (press K)</span>A hormone is a chemical message made by a gland and carried in the blood. A target cell is a cell that a hormone can affect. A receptor is a protein on or in a cell where a hormone attaches.</div><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>2 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">3</div><div class="kicker">TODAY&#x27;S WORDS</div><h2>Three words for today</h2><table><tr><th>Word</th><th>Academic definition</th></tr><tr><td>cell membrane</td><td>The thin outer boundary of a cell. It controls what enters and leaves the cell.</td></tr><tr><td>steroid hormone</td><td>A hormone made from cholesterol. It crosses the cell membrane and binds to a receptor inside the cell.</td></tr><tr><td>nonsteroid hormone</td><td>A hormone that is not a steroid. Most nonsteroid hormones cannot cross the cell membrane. They bind to a receptor on the cell surface.</td></tr></table>
+<p class="note">You will write these in your own words after the notes. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>3 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">4</div><div class="kicker">LOOK FIRST</div><h2>A real cell</h2><figure class="real"><img src="images/02-cell.jpg" alt="One human cheek cell, stained blue. Find its outer edge and its inside."><figcaption>One human cheek cell, stained blue. Find its outer edge and its inside. <span class="cred">Image: &quot;Human cheek cells from science class&quot; by Kyreb, CC0, via Wikimedia Commons</span></figcaption></figure>
+<p class="note">Look at the cell. A hormone can act on the outside or the inside of a cell like this.</p>
+<div class="saylabel">SAY / DO (TEACHER)</div><p class="say">Real image first. Ask where a hormone could meet the cell. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>4 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">5</div><div class="kicker">NOTES 1</div><h2>Steroid hormones</h2><ul><li>Steroid hormones are made from fats. Examples: cortisol, estrogen, progesterone, testosterone.</li><li>Fats pass through the cell membrane, so these hormones enter the cell.</li><li>Their receptor is inside the cell.</li><li>Their effect is slower and lasts longer.</li></ul>
+<div class="dobox"><div class="dolabel">WRITE THIS</div><p>A steroid hormone passes through the cell membrane and binds a receptor inside the cell. Its effect is slower and lasts longer. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p></div><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>5 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">6</div><div class="kicker">NOTES 2</div><h2>Nonsteroid hormones</h2><ul><li>Nonsteroid hormones are made of amino acids. Examples: insulin, glucagon, epinephrine.</li><li>Most cannot pass through the cell membrane.</li><li>Their receptor is on the surface of the cell.</li><li>Their effect is faster and lasts a shorter time.</li></ul>
+<div class="dobox"><div class="dolabel">WRITE THIS</div><p>Most nonsteroid hormones cannot enter the cell. They bind a receptor on the cell surface. Their effect is faster and shorter.</p></div>
+<div class="saylabel">SAY / DO (TEACHER)</div><p class="say">Teacher note: thyroid hormones are the exception. They are nonsteroid hormones, but they cross the membrane and bind receptors inside the cell (textbook pages 618 to 619). We do not teach or test this. If a student asks, tell them it is an exception. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>6 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">7</div><div class="kicker">NOTES 3 · THE MODEL</div><h2>A model of both hormone types</h2><svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" class="diagram svg" role="img" aria-label="Diagram of hormones in a blood vessel and cells with receptor shapes"><rect x="230" y="70" width="440" height="230" rx="30" fill="#f1f1f1" stroke="#161821" stroke-width="3"/><text x="450" y="108" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#161821">cell</text><text x="450" y="132" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#161821">(cell membrane = the outline)</text><circle cx="110" cy="190" r="17" stroke="#161821" stroke-width="3" fill="#fff"/><text x="110" y="150" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#161821">steroid hormone</text><line x1="132" y1="190" x2="305" y2="190" stroke="#161821" stroke-width="3" stroke-dasharray="6 6"/><polygon points="312,190 298,182 298,198" fill="#161821"/><circle cx="335" cy="190" r="17" stroke="#161821" stroke-width="3" fill="#d9d9d9"/><text x="335" y="238" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#161821">receptor inside</text><text x="335" y="258" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#161821">the cell</text><rect x="773" y="173" width="34" height="34" stroke="#161821" stroke-width="3" fill="#fff"/><text x="790" y="150" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#161821">nonsteroid hormone</text><line x1="767" y1="190" x2="705" y2="190" stroke="#161821" stroke-width="3"/><polygon points="698,190 712,182 712,198" fill="#161821"/><rect x="655" y="175" width="30" height="30" stroke="#161821" stroke-width="3" fill="#d9d9d9"/><text x="570" y="238" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#161821">receptor on</text><text x="570" y="258" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#161821">the surface</text><text x="110" y="290" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#161821">passes through</text><text x="790" y="290" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#161821">cannot pass through</text></svg>
+<p class="note">Look at where each receptor is. Look at which hormone enters the cell. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>7 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">8</div><div class="kicker">COMPARE</div><h2>Compare the two types</h2><table><tr><th></th><th>Steroid hormone</th><th>Nonsteroid hormone</th></tr><tr><td>Made from</td><td>Fats</td><td>Amino acids</td></tr><tr><td>Passes through the membrane?</td><td>Yes</td><td>No</td></tr><tr><td>Where is the receptor?</td><td>Inside the cell</td><td>On the cell surface</td></tr><tr><td>Speed and length of effect</td><td>Slower, longer</td><td>Faster, shorter</td></tr></table>
+<div class="dobox"><div class="dolabel">DIRECTIONS</div><p>Fill in the table. Use the notes you just wrote. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p></div><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>8 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">9</div><div class="kicker">TRY FIRST · 10 MINUTES</div><h2>Try it on your own</h2><div class="dobox"><div class="dolabel">DIRECTIONS</div><p>Try this alone for 5 minutes. Do not look at answers. Then check with a partner.</p></div>
+<div class="dobox"><div class="dolabel">WRITE IN YOUR NOTEBOOK</div><p>1. A hormone has a receptor on the cell surface. Is it a steroid or a nonsteroid hormone? Explain.</p></div>
+<div class="dobox"><div class="dolabel">WRITE IN YOUR NOTEBOOK</div><p>2. Epinephrine raises your heart rate in seconds. Cortisol works over hours. Explain the difference in speed. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p></div><div class="tkey"><span class="tlabel">Answer key (press K)</span>Nonsteroid. A steroid hormone passes through the membrane to an inside receptor. A hormone with a surface receptor cannot enter the cell.<br>Epinephrine is a nonsteroid hormone. It binds a surface receptor and acts fast. Cortisol is a steroid hormone. It enters the cell, so its effect is slower and lasts longer.</div><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>9 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">10</div><div class="kicker">SKETCH A MODEL · 8 MINUTES</div><h2>Draw your own model</h2><ul><li>Draw one cell.</li><li>Show one steroid hormone and one nonsteroid hormone.</li><li>Show each receptor as a shape. Label each receptor and each hormone.</li></ul>
+<div class="dobox"><div class="dolabel">WRITE IN YOUR NOTEBOOK</div><p>Sketch here.</p></div>
+<div class="saylabel">SAY / DO (TEACHER)</div><p class="say">Check that the nonsteroid hormone stays outside the cell in every model. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p><div class="tkey"><span class="tlabel">Answer key (press K)</span>Sample: a cell outline. A steroid hormone crosses the outline to a receptor inside. A nonsteroid hormone stays outside and binds a receptor on the outline. All parts labeled.</div><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>10 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">11</div><div class="kicker">EXIT TICKET · 5 MINUTES</div><h2>Exit ticket</h2><div class="dobox"><div class="dolabel">WRITE IN YOUR NOTEBOOK</div><p>Name one steroid hormone and one nonsteroid hormone. Say where each receptor is.</p></div>
+<p class="note">Summary reminder: turn to the end-of-unit summary on the last page of your notebook. Write your first ideas for 3.7.2 (how hormones reach target cells). You will add to it later.</p>
+<div class="dobox"><div class="dolabel">DIRECTIONS</div><p>Next class (Day 3): start with CFA 1, a short quiz on Days 1 and 2. Then we learn about two glands in the brain. <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></p></div><div class="tkey"><span class="tlabel">Answer key (press K)</span>Cortisol (steroid): receptor inside the cell. Insulin (nonsteroid): receptor on the cell surface. Other correct examples are accepted.</div><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>11 / 12</span></div></section>
+<section class="slide"><div class="topline"></div><div class="num">12</div><div class="kicker">SOURCES</div><h2>Where this lesson comes from</h2><ul><li>Information: Anatomy and Physiology Standards, Unit 7: hormones act on target cells to keep the body stable.</li><li>Information: The unit hormone list for gland and hormone facts, checked against the class textbook, Chapter 18, Figure 18-1 (page 614), and approved by Michelle Boyles (December 2026).</li><li>Image 1 (One human cheek cell, stained blue): &quot;Human cheek cells from science class&quot; by Kyreb, CC0, via Wikimedia Commons <span style="color:#9aa0ac;font-size:0.6em;">&#9632;</span></li></ul><div class="foot"><span>Unit 3.7 Endocrine System &middot; Day 2 &middot; LT 3.7.2</span><span>12 / 12</span></div></section></div></div><style>.nav{left:50%;right:auto;bottom:10px;transform:translateX(-50%);}</style><div class="nav">Teacher deck (answer keys: press K) <button id="prev">Back</button><button id="next">Next</button></div><script>
+const S=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));}
+function fit(){const f=document.querySelector('.frame');const k=Math.min(innerWidth/1280,innerHeight/720);f.style.transform='scale('+k+')';}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',ev=>{
+ if(['ArrowRight',' ','PageDown'].includes(ev.key)){ev.preventDefault();show(i+1);}
+ else if(['ArrowLeft','PageUp'].includes(ev.key)){ev.preventDefault();show(i-1);}
+ else if(ev.key==='k'||ev.key==='K'){const t=S[i].querySelector('.tkey');if(t)t.classList.toggle('shown');}
+});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+</script></body></html>
