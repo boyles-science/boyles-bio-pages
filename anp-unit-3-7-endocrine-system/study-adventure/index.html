@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endocrine System: Choose Your Review</title>
+<style>
+:root{--ink:#161821;--bg:#fff;--blue:#2b50c8;--ok:#1b6e2f;--okbg:#e6f4ea;--bad:#a12a1a;--badbg:#fdeceb;--part:#7a5a00;--partbg:#fff4d6;--line:#9aa3b8}
+*{box-sizing:border-box}body{margin:0;font:18px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:4px 0 2px}h2{font-size:21px;margin:16px 0 6px}h3{font-size:18px;margin:12px 0 4px}
+.tag{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:2px 10px;font-size:15px;font-weight:700;letter-spacing:.04em}
+.note{color:#444;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.card{border:2px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;text-align:left;font:inherit;cursor:pointer;color:inherit}
+.card:hover,.card:focus{border-color:var(--blue);outline:none}
+.card b{display:block;font-size:19px;color:var(--blue);margin-bottom:2px}
+.card span{font-size:16px;color:#333}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer;color:inherit}
+.opt:hover{border-color:var(--blue)}
+.fb{margin:6px 0 2px;padding:8px 12px;border-radius:8px;font-size:17px}
+.ok{background:var(--okbg);border:2px solid var(--ok)}.bad{background:var(--badbg);border:2px solid var(--bad)}.part{background:var(--partbg);border:2px solid var(--part)}
+.opt.ok,.opt.bad,.opt.part{cursor:default}
+.ev{border:1.5px solid #bbb;border-radius:8px;padding:10px 14px;margin:10px 0}.ev p{margin:6px 0}.ev b{color:var(--blue)}
+label.chk{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+label.chk input{width:22px;height:22px;margin-top:3px}
+button.go{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 18px;margin:10px 8px 10px 0;cursor:pointer}
+button.go.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+button.go:disabled{background:#aab;border-color:#aab;color:#fff;cursor:not-allowed}
+textarea{width:100%;font:inherit;border:2px solid var(--line);border-radius:8px;padding:8px;min-height:70px}
+.ans{border:2px solid var(--ok);background:var(--okbg);border-radius:8px;padding:8px 12px;margin:8px 0}
+.sum{border:2px solid var(--blue);border-radius:10px;padding:12px 16px;margin:12px 0}
+.bar{display:flex;gap:6px;margin:8px 0}.bar span{flex:1;height:8px;border-radius:4px;background:#d5d9e6}.bar span.on{background:var(--blue)}.bar span.done{background:var(--ok)}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-weight:700;margin:8px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m{font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;cursor:pointer;color:inherit}
+.m.sel{border-color:var(--blue);background:#eef2ff}.m.gone{border-color:var(--ok);background:var(--okbg);cursor:default}.m.wrong{border-color:var(--bad);background:var(--badbg)}
+.lt{font-size:14px;color:#555}
+table.plan{border-collapse:collapse;width:100%;font-size:16px}table.plan td,table.plan th{border:1px solid #bbb;padding:6px 8px;text-align:left}
+a{color:var(--blue)}
+@media (max-width:520px){.match{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<span class="tag">Anatomy and Physiology · Unit 3.7 Endocrine System</span>
+<h1>Endocrine System: Choose Your Review</h1>
+<p class="note" id="lead">Pick how you want to study. All four paths cover the same learning targets. This does not count toward your grade. Nothing you do here is saved or sent anywhere.</p>
+<div id="app" aria-live="polite"></div>
+</div>
+<script>
+"use strict";
+var D={"lts": [{"id": "LT1", "name": "Glands and hormones"}, {"id": "LT2", "name": "How hormones reach target cells"}, {"id": "LT3", "name": "Feedback and hormone imbalance"}], "mc": [{"lt": "LT1", "q": "Which gland releases insulin?", "c": "The pancreas", "w": ["The thyroid gland", "The adrenal gland", "The pituitary gland"], "why": "The pancreas releases insulin and glucagon."}, {"lt": "LT1", "q": "Which hormone raises the amount of calcium in the blood?", "c": "PTH", "w": ["Insulin", "Cortisol", "Thyroxine"], "why": "The parathyroid glands release PTH when blood calcium is low."}, {"lt": "LT1", "q": "Which gland sets the metabolic rate of most cells?", "c": "The thyroid gland", "w": ["The parathyroid glands", "The pancreas", "The ovaries"], "why": "Thyroid hormones set how fast cells use energy."}, {"lt": "LT1", "q": "Which gland is controlled by the hypothalamus and is often called the master gland?", "c": "The pituitary gland", "w": ["The thyroid gland", "The adrenal gland", "The pancreas"], "why": "The pituitary releases hormones that control other glands. The hypothalamus controls the pituitary."}, {"lt": "LT1", "q": "Which pair of hormones comes from the adrenal glands?", "c": "Epinephrine and cortisol", "w": ["Insulin and glucagon", "Estrogen and progesterone", "GH and TSH"], "why": "The adrenal medulla releases epinephrine. The adrenal cortex releases cortisol."}, {"lt": "LT1", "q": "Which organs release testosterone?", "c": "The testes", "w": ["The ovaries", "The pancreas", "The thyroid gland"], "why": "The testes release testosterone. The ovaries release estrogen and progesterone."}, {"lt": "LT1", "q": "TSH is a pituitary hormone. Which gland does it tell to release hormones?", "c": "The thyroid gland", "w": ["The ovaries", "The pancreas", "The parathyroid glands"], "why": "TSH stands for thyroid-stimulating hormone."}, {"lt": "LT1", "q": "Which pituitary hormone helps the kidneys keep water?", "c": "ADH", "w": ["GH", "ACTH", "Oxytocin"], "why": "ADH helps the body keep water and make less urine."}, {"lt": "LT2", "q": "A hormone has its receptor on the cell surface. What is most likely true?", "c": "It is a nonsteroid hormone that does not need to enter the cell.", "w": ["It is a steroid hormone with a slow effect.", "It has no target cells.", "It must enter the nucleus first."], "why": "Most nonsteroid hormones bind a surface receptor. Their effect is faster and shorter."}, {"lt": "LT2", "q": "Blood carries a hormone to every cell. Why do only some cells respond?", "c": "Only target cells have the matching receptor.", "w": ["Blood reaches only some cells.", "Other cells destroy the hormone.", "The hormone changes shape in most cells."], "why": "A receptor fits one kind of hormone, like a lock fits one key."}, {"lt": "LT2", "q": "Which describes cortisol?", "c": "A steroid hormone that enters the cell and binds an inside receptor.", "w": ["A nonsteroid hormone with a surface receptor.", "A hormone that works only on the pancreas.", "A hormone that cannot travel in the blood."], "why": "Cortisol is a steroid hormone. Steroid hormones pass through the cell membrane."}, {"lt": "LT2", "q": "How do the effects of cortisol compare with the effects of epinephrine?", "c": "Cortisol acts more slowly and lasts longer.", "w": ["Cortisol acts faster and lasts a shorter time.", "Cortisol and epinephrine act at the same speed.", "Cortisol acts only in the brain."], "why": "A steroid hormone works through an inside receptor, so the effect is slower and lasts longer."}, {"lt": "LT2", "q": "A cell has no receptor for insulin. What happens when insulin reaches it?", "c": "The cell does not respond.", "w": ["The cell responds more strongly.", "The cell makes its own insulin.", "The cell becomes a target cell at once."], "why": "Without the matching receptor, the cell cannot get the message."}, {"lt": "LT2", "q": "How do hormones travel to their target cells?", "c": "In the blood", "w": ["Along neurons", "Through the air", "Through the bones"], "why": "The endocrine system sends messages through the blood."}, {"lt": "LT3", "q": "Blood sugar rises after a meal. Which response brings it back down?", "c": "Insulin helps cells take in glucose.", "w": ["Glucagon makes the liver release sugar.", "Cortisol raises blood sugar.", "PTH moves calcium from the bones."], "why": "This is a negative feedback loop. The response reverses the change."}, {"lt": "LT3", "q": "Blood sugar falls too low. Which hormone does the pancreas release?", "c": "Glucagon", "w": ["Insulin", "Thyroxine", "Oxytocin"], "why": "Glucagon tells the liver to release stored sugar."}, {"lt": "LT3", "q": "Which is an example of negative feedback?", "c": "You sweat when you are too warm, and your body cools down.", "w": ["Contractions cause more oxytocin, and contractions get stronger.", "A microphone squeals louder and louder near a speaker.", "A change keeps growing with nothing to stop it."], "why": "In negative feedback, the response reverses the change."}, {"lt": "LT3", "q": "Which is an example of positive feedback?", "c": "Contractions cause more oxytocin, and contractions get stronger.", "w": ["Blood calcium falls and PTH raises it.", "Blood sugar rises and insulin lowers it.", "Your body sweats and cools down."], "why": "In positive feedback, the response increases the change until an event ends it."}, {"lt": "LT3", "q": "What is the main problem in type 2 diabetes?", "c": "Body cells respond poorly to insulin.", "w": ["The pancreas releases no insulin at all.", "The thyroid releases too much hormone.", "The liver cannot store glycogen."], "why": "Insulin is released, but the cells do not respond well."}, {"lt": "LT3", "q": "What does hypersecretion mean?", "c": "A gland releases too much of a hormone.", "w": ["A gland releases too little of a hormone.", "A hormone cannot cross the membrane.", "A cell has no receptor."], "why": "Hyper means too much. Hypo means too little."}, {"lt": "LT3", "q": "A person has a low level of thyroid hormone. Which term fits?", "c": "Hyposecretion", "w": ["Hypersecretion", "Positive feedback", "Homeostasis"], "why": "Hypo means too little."}, {"lt": "LT3", "q": "Why does too little insulin lead to high blood sugar?", "c": "Cells do not take in glucose, so it stays in the blood.", "w": ["The liver makes too much insulin.", "The cells use all the glucose.", "Glucagon is also missing."], "why": "Insulin helps cells take in glucose. Without it, the sugar stays in the blood."}], "sa": [{"lt": "LT1", "q": "Name the eight glands. Give at least one hormone from each.", "a": ["Hypothalamus: releasing hormones.", "Pituitary: GH, TSH, ACTH, ADH, oxytocin.", "Thyroid: thyroxine. Parathyroid: PTH.", "Pancreas: insulin and glucagon.", "Adrenal glands: epinephrine and cortisol.", "Ovaries: estrogen and progesterone. Testes: testosterone."]}, {"lt": "LT1", "q": "Describe the chain of messages from the hypothalamus to a body response.", "a": ["The hypothalamus releases a releasing hormone.", "The releasing hormone tells the pituitary gland to release its hormone, such as TSH or ACTH.", "That hormone tells another gland, such as the thyroid or adrenal cortex, to release its hormone.", "The last hormone acts on target cells."]}, {"lt": "LT1", "q": "Compare the thyroid gland and the parathyroid glands.", "a": ["The thyroid releases thyroxine. It sets the metabolic rate. It needs iodine.", "The parathyroid glands release PTH. PTH raises blood calcium.", "The parathyroid glands are on the back of the thyroid."]}, {"lt": "LT1", "q": "Compare insulin and glucagon.", "a": ["Both are released by the pancreas.", "Insulin is released when blood sugar is high. It helps cells and the liver take in sugar.", "Glucagon is released when blood sugar is low. It tells the liver to release stored sugar."]}, {"lt": "LT2", "q": "Explain why only target cells respond to a hormone.", "a": ["A hormone travels in the blood to every cell.", "Only target cells have the receptor that fits the hormone.", "A cell without the receptor cannot get the message."]}, {"lt": "LT2", "q": "Compare a steroid hormone and a nonsteroid hormone.", "a": ["A steroid hormone is made from fats. A nonsteroid hormone is made of amino acids.", "A steroid hormone passes through the cell membrane and binds a receptor inside the cell.", "Most nonsteroid hormones bind a receptor on the cell surface.", "The steroid effect is slower and lasts longer. The nonsteroid effect is faster and shorter."]}, {"lt": "LT2", "q": "Explain why epinephrine acts in seconds and cortisol takes longer.", "a": ["Epinephrine is a nonsteroid hormone. Its receptor is on the cell surface, so it acts fast.", "Cortisol is a steroid hormone. It must enter the cell to reach its receptor, so it acts more slowly and lasts longer."]}, {"lt": "LT3", "q": "Explain a negative feedback loop using blood sugar after a meal.", "a": ["Blood sugar rises after a meal.", "The pancreas releases insulin.", "Cells take in glucose and the liver stores it as glycogen.", "Blood sugar falls back to normal. The response reversed the change."]}, {"lt": "LT3", "q": "Give one example of positive feedback. Say why it stops.", "a": ["Oxytocin in childbirth: contractions cause more oxytocin, and contractions get stronger.", "The loop stops when the baby is born."]}, {"lt": "LT3", "q": "Explain what goes wrong in type 1 and type 2 diabetes.", "a": ["In type 1, the pancreas releases little or no insulin.", "In type 2, insulin is released, but body cells respond poorly to it.", "In both types, blood sugar stays high."]}, {"lt": "LT3", "q": "Explain hypersecretion and hyposecretion. Give an example.", "a": ["Hypersecretion is too much hormone. Hyposecretion is too little.", "Example: too little insulin causes high blood sugar. Too little thyroid hormone slows the body down."]}], "pairs": [{"lt": "LT1", "term": "Hypothalamus", "def": "Controls the pituitary gland"}, {"lt": "LT1", "term": "Pituitary gland", "def": "Releases hormones that control other glands"}, {"lt": "LT1", "term": "Thyroid gland", "def": "Sets the metabolic rate"}, {"lt": "LT1", "term": "Parathyroid glands", "def": "Release PTH, which raises blood calcium"}, {"lt": "LT1", "term": "Pancreas", "def": "Releases insulin and glucagon"}, {"lt": "LT1", "term": "Adrenal glands", "def": "Release epinephrine and cortisol"}, {"lt": "LT1", "term": "Ovaries", "def": "Release estrogen and progesterone"}, {"lt": "LT1", "term": "Testes", "def": "Release testosterone"}, {"lt": "LT2", "term": "Hormone", "def": "A chemical message made by a gland and carried in the blood"}, {"lt": "LT2", "term": "Target cell", "def": "A cell with the receptor for a certain hormone"}, {"lt": "LT2", "term": "Receptor", "def": "A protein that a specific hormone binds to"}, {"lt": "LT2", "term": "Steroid hormone", "def": "Crosses the cell membrane and binds a receptor inside the cell"}, {"lt": "LT2", "term": "Nonsteroid hormone", "def": "Most bind a receptor on the cell surface"}, {"lt": "LT2", "term": "Cell membrane", "def": "The boundary that controls what enters and leaves a cell"}, {"lt": "LT3", "term": "Homeostasis", "def": "Keeping internal conditions steady"}, {"lt": "LT3", "term": "Negative feedback", "def": "A response that reverses a change"}, {"lt": "LT3", "term": "Positive feedback", "def": "A response that increases a change"}, {"lt": "LT3", "term": "Hypersecretion", "def": "Too much hormone is released"}, {"lt": "LT3", "term": "Hyposecretion", "def": "Too little hormone is released"}, {"lt": "LT3", "term": "Glycogen", "def": "The stored form of glucose"}], "cases": [{"lt": "LT3", "title": "High blood sugar (a made-up case)", "intro": "This case is made up for practice. A teenager visits a clinic because of thirst and tiredness. A health worker checks blood sugar and insulin.", "evidence": [["A", "The teenager is very thirsty and urinates often."], ["B", "Blood sugar is high, even after hours without food."], ["C", "The pancreas releases normal or high amounts of insulin."], ["D", "The teenager's favorite color is green."]], "claim": {"q": "Which claim does the evidence support?", "opts": [["Body cells respond poorly to insulin, so blood sugar stays high.", "best", "Correct. Insulin is released, but the cells do not respond well."], ["The pancreas releases no insulin.", "bad", "Not quite. The case says insulin is released in normal or high amounts."], ["The thyroid gland releases too much hormone.", "bad", "Not quite. Nothing in the case points to the thyroid gland."], ["The liver stores too little glycogen, so insulin is not needed.", "bad", "Not quite. The problem is with how cells respond to insulin."]]}, "evid": {"q": "Pick every piece of evidence that supports the claim.", "items": [["A", true, "Thirst and frequent urination fit high blood sugar."], ["B", true, "High blood sugar shows that the feedback loop is not working."], ["C", true, "Insulin is released, so the problem is in how cells respond."], ["D", false, "A favorite color has nothing to do with blood sugar."]]}, "reason": {"q": "Which reasoning links the evidence to the claim?", "opts": [["Insulin is released, but blood sugar stays high. The cells do not respond well, so they take in too little glucose. The loop cannot bring blood sugar down.", "best", "Correct. This is the idea behind type 2 diabetes."], ["The pancreas makes no insulin, so nothing can lower blood sugar.", "bad", "The case says insulin is released."], ["Blood sugar is high, so there is a problem with insulin. The kind of problem does not matter.", "partial", "Part is right: insulin is involved. The evidence shows the problem is how cells respond."], ["The teenager ate too much sugar, so blood sugar is high.", "bad", "Blood sugar stays high even after hours without food."]]}}, {"lt": "LT2", "title": "Two hormones in a stress response (a made-up case)", "intro": "This case is made up for practice. A student reads about two hormones, X and Y. Both are released when a person is stressed.", "evidence": [["A", "Hormone X acts within seconds. Its effect fades quickly."], ["B", "Hormone Y acts after hours and its effect lasts longer."], ["C", "Hormone Y is made from cholesterol."], ["D", "Both hormones are carried in the blood."]], "claim": {"q": "Which claim does the evidence support?", "opts": [["Hormone Y is a steroid hormone with a receptor inside the cell. Hormone X is most likely a nonsteroid hormone with a receptor on the surface.", "best", "Correct. The speed and the source of hormone Y match these types."], ["Hormone X is a steroid hormone and hormone Y is a nonsteroid hormone.", "bad", "Not quite. Steroid hormones are made from fats, such as cholesterol, and act more slowly."], ["Both hormones have receptors on the cell surface.", "bad", "Not quite. A hormone made from cholesterol enters the cell."], ["Neither hormone travels in the blood.", "bad", "Not quite. Both are carried in the blood."]]}, "evid": {"q": "Pick every piece of evidence that supports the claim.", "items": [["A", true, "A fast, short effect fits a hormone with a surface receptor."], ["B", true, "A slow, long effect fits a steroid hormone."], ["C", true, "A hormone made from cholesterol is a steroid hormone."], ["D", false, "All hormones travel in the blood, so this does not tell the types apart."]]}, "reason": {"q": "Which reasoning links the evidence to the claim?", "opts": [["A steroid hormone crosses the membrane and binds an inside receptor, so its effect is slower and lasts longer. A hormone with a surface receptor does not need to enter the cell, so it acts faster.", "best", "Correct. The location of the receptor explains the speed."], ["Hormone X is fast because the blood carries it faster than hormone Y.", "bad", "Both hormones travel in the blood. The receptor location explains the difference."], ["Hormone Y is slow because it is a nonsteroid hormone.", "bad", "A hormone made from cholesterol is a steroid hormone."], ["The hormones differ, but the reason does not matter.", "partial", "Part is right: they differ. Explain why using the receptor location."]]}}]};
+var app=document.getElementById('app');
+var results={};  // lt id -> [right, tried]
+D.lts.forEach(function(l){results[l.id]=[0,0]});
+var used={};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[r];a[r]=t}return a}
+function tally(lt,ok){if(!results[lt])results[lt]=[0,0];results[lt][1]++;if(ok)results[lt][0]++}
+function ltName(id){var n=id;D.lts.forEach(function(l){if(l.id===id)n=l.id+': '+l.name});return n}
+function home(){
+  var h='<h2>Choose your study path</h2><div class="cards">'+
+  '<button class="card" onclick="startQuest()"><b>1. Question Quest</b><span>Short-answer questions, like a traditional review. Write your answer, then check it.</span></button>'+
+  '<button class="card" onclick="startGame()"><b>2. Streak Challenge</b><span>A game. Answer 12 questions. Build a streak. Three misses and the round ends.</span></button>'+
+  '<button class="card" onclick="startMatch()"><b>3. Match-Up</b><span>Match each term to what it means. Five pairs a round.</span></button>'+
+  '<button class="card" onclick="startCase()"><b>4. Prove It Case</b><span>Read a made-up case. Build a claim, pick the evidence, and explain your reasoning.</span></button>'+
+  '</div><p class="note">Not sure where to start? Take the practice test in Canvas first. A miss on a learning target tells you which path to try. Come back here as often as you like.</p>'+
+  planBox();
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function planBox(){
+  var any=false,rows='';
+  D.lts.forEach(function(l){var r=results[l.id];if(r[1]>0)any=true;
+    var pct=r[1]?Math.round(100*r[0]/r[1]):null;
+    var s=pct===null?'Not tried yet':(pct>=85?'Strong':(pct>=60?'Getting there':'Needs more practice'));
+    rows+='<tr><td>'+esc(l.id+': '+l.name)+'</td><td>'+(r[1]?r[0]+' of '+r[1]:'-')+'</td><td>'+s+'</td></tr>'});
+  return '<div class="sum"><h3>My study plan</h3><table class="plan"><tr><th>Learning target</th><th>Right so far</th><th>Where you are</th></tr>'+rows+'</table>'+
+   (any?'<p class="note">Pick a path again and work on the targets that say "Needs more practice" or "Not tried yet." This chart resets when you close the page.</p>':'<p class="note">This chart fills in as you work. It resets when you close the page.</p>')+'</div>';
+}
+function back(){return '<button class="go alt" onclick="home()">Back to the four paths</button>'}
+
+/* ---------- 1. Question Quest ---------- */
+var qi=0,ql=[];
+function startQuest(){ql=shuf(D.sa);qi=0;renderQ()}
+function renderQ(){
+  if(qi>=ql.length){app.innerHTML='<h2>Question Quest finished</h2><p>You answered '+ql.length+' questions.</p>'+planBox()+'<button class="go" onclick="startQuest()">Do it again</button>'+back();return}
+  var q=ql[qi];
+  app.innerHTML='<span class="lt">Question '+(qi+1)+' of '+ql.length+' &middot; '+esc(ltName(q.lt))+'</span><h2>'+esc(q.q)+'</h2>'+
+  '<textarea id="mine" aria-label="Your answer" placeholder="Write your answer here. Use full sentences."></textarea>'+
+  '<div id="key"></div><button class="go" id="show" onclick="showA()">Check my answer</button>'+back();
+}
+function showA(){var q=ql[qi];var h='<div class="ans"><b>A strong answer includes:</b><ul>';q.a.forEach(function(x){h+='<li>'+esc(x)+'</li>'});h+='</ul></div><p><b>Compare your answer. How did you do?</b></p>'+
+  '<button class="go" onclick="rate(true)">I got it</button><button class="go alt" onclick="rate(false)">Not yet</button>';
+  document.getElementById('key').innerHTML=h;document.getElementById('show').disabled=true}
+function rate(ok){tally(ql[qi].lt,ok);qi++;renderQ()}
+
+/* ---------- 2. Streak Challenge ---------- */
+var g;
+function startGame(){var qs=shuf(D.mc).slice(0,12);g={qs:qs,i:0,streak:0,best:0,score:0,miss:0};renderG()}
+function renderG(){
+  if(g.i>=g.qs.length||g.miss>=3){var done=g.i>=g.qs.length;
+    app.innerHTML='<h2>'+(done?'Round complete':'Round over')+'</h2><div class="stats"><div>Score: '+g.score+'</div><div>Best streak: '+g.best+'</div></div>'+
+    '<p>'+(done?'You made it through all '+g.qs.length+' questions.':'Three misses ended the round. Read the feedback and try again.')+'</p>'+planBox()+'<button class="go" onclick="startGame()">Play again</button>'+back();return}
+  var q=g.qs[g.i];var order=shuf([q.c].concat(q.w));g.cur=q;
+  var h='<div class="stats"><div>Score: '+g.score+'</div><div>Streak: '+g.streak+'</div><div>Misses: '+g.miss+' of 3</div></div><span class="lt">Question '+(g.i+1)+' of '+g.qs.length+' &middot; '+esc(ltName(q.lt))+'</span><h2>'+esc(q.q)+'</h2><div id="opts">';
+  order.forEach(function(o,i){h+='<button class="opt" data-v="'+i+'">'+esc(o)+'</button>'});
+  app.innerHTML=h+'</div><div id="gfb"></div><div id="gnext"></div>'+back();
+  var bs=app.querySelectorAll('.opt');bs.forEach(function(b,i){b.onclick=function(){gpick(b,order[i])}});
+}
+function gpick(b,val){var q=g.cur;var ok=(val===q.c);tally(q.lt,ok);
+  app.querySelectorAll('.opt').forEach(function(x){x.onclick=null;if(x.textContent===q.c)x.className='opt ok'});
+  if(!ok)b.className='opt bad';
+  if(ok){g.streak++;g.score+=10+Math.min(g.streak-1,5)*2;if(g.streak>g.best)g.best=g.streak}else{g.streak=0;g.miss++}
+  document.getElementById('gfb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'" role="status"><b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+esc(q.why)+'</div>';
+  document.getElementById('gnext').innerHTML='<button class="go" onclick="g.i++;renderG()">Next</button>'}
+
+/* ---------- 3. Match-Up ---------- */
+var m;
+function startMatch(){m={all:shuf(D.pairs),round:0,selT:null,selD:null,wrong:0};renderM()}
+function renderM(){
+  var start=m.round*5,set=m.all.slice(start,start+5);
+  if(!set.length){app.innerHTML='<h2>Match-Up finished</h2><p>You matched every pair.</p>'+planBox()+'<button class="go" onclick="startMatch()">Play again</button>'+back();return}
+  m.set=set;m.left=set.length;m.terms=shuf(set.map(function(_,i){return i}));m.defs=shuf(set.map(function(_,i){return i}));m.selT=m.selD=null;
+  var h='<span class="lt">Round '+(m.round+1)+' of '+Math.ceil(m.all.length/5)+'</span><h2>Match each term to what it means</h2><p class="note">Pick a term on the left, then pick its match on the right.</p><div class="match"><div id="mt"></div><div id="md"></div></div><div id="mfb"></div>'+back();
+  app.innerHTML=h;
+  var mt=document.getElementById('mt'),md=document.getElementById('md');
+  m.terms.forEach(function(i){var b=document.createElement('button');b.className='m';b.textContent=set[i].term;b.dataset.i=i;b.onclick=function(){mpick('t',i,b)};mt.appendChild(b)});
+  m.defs.forEach(function(i){var b=document.createElement('button');b.className='m';b.textContent=set[i].def;b.dataset.i=i;b.onclick=function(){mpick('d',i,b)};md.appendChild(b)});
+}
+function mpick(side,i,b){if(b.classList.contains('gone'))return;
+  var box=document.getElementById(side==='t'?'mt':'md');box.querySelectorAll('.m').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');
+  if(side==='t')m.selT=[i,b];else m.selD=[i,b];
+  if(m.selT&&m.selD){var a=m.selT,c=m.selD;var ok=(a[0]===c[0]);tally(m.set[a[0]].lt,ok);
+    if(ok){[a[1],c[1]].forEach(function(x){x.className='m gone'});m.left--;document.getElementById('mfb').innerHTML='<div class="fb ok" role="status">Correct match.</div>';
+      if(!m.left){document.getElementById('mfb').innerHTML+='<button class="go" onclick="m.round++;renderM()">Next round</button>'}}
+    else{[a[1],c[1]].forEach(function(x){x.className='m wrong'});document.getElementById('mfb').innerHTML='<div class="fb bad" role="status">Not a match. Try again.</div>';
+      setTimeout(function(){[a[1],c[1]].forEach(function(x){if(!x.classList.contains('gone'))x.className='m'})},700)}
+    m.selT=m.selD=null}}
+
+/* ---------- 4. Prove It Case ---------- */
+var cs,cstep;
+function startCase(){cs=D.cases[Math.floor(Math.random()*D.cases.length)];cstep=0;renderC()}
+function renderC(){
+  var h='<h2>'+esc(cs.title)+'</h2><p>'+esc(cs.intro)+' <i>This case is made up for practice.</i></p><div class="ev">';
+  cs.evidence.forEach(function(e){h+='<p><b>Evidence '+e[0]+'.</b> '+esc(e[1])+'</p>'});h+='</div>';
+  h+='<div class="bar">';for(var i=0;i<3;i++)h+='<span class="'+(i<cstep?'done':(i===cstep?'on':''))+'"></span>';h+='</div>';
+  if(cstep===3){app.innerHTML='<h2>'+esc(cs.title)+': done</h2><div class="sum"><p><b>Claim:</b> '+esc(cs.claim.opts[0][0])+'</p><p><b>Reasoning:</b> '+esc(cs.reason.opts[0][0])+'</p></div>'+planBox()+'<button class="go" onclick="startCase()">Try another case</button>'+back();return}
+  if(cstep===1){h+=evStep()}else{h+=chStep(cstep===0?cs.claim:cs.reason,cstep===0?'claim':'reason')}
+  app.innerHTML=h+back();
+}
+function chStep(c,k){var h='<h3>'+esc(c.q)+'</h3><div>';shuf(c.opts.map(function(_,i){return i})).forEach(function(i){h+='<button class="opt" data-i="'+i+'" onclick="cpick('+i+',this)">'+esc(c.opts[i][0])+'</button><div id="cf'+i+'"></div>'});
+  return h+'</div><button class="go" id="cnext" disabled onclick="cstep++;renderC()">Next</button>'}
+function cpick(i,btn){var c=cstep===0?cs.claim:cs.reason;var o=c.opts[i];var cls=o[1]==='best'?'ok':(o[1]==='partial'?'part':'bad');
+  btn.className='opt '+cls;document.getElementById('cf'+i).innerHTML='<div class="fb '+cls+'" role="status">'+esc(o[2])+'</div>';
+  if(o[1]==='best'){tally(cs.lt,true);document.getElementById('cnext').disabled=false;document.querySelectorAll('.opt').forEach(function(b){b.onclick=null})}else{tally(cs.lt,false);btn.onclick=null}}
+function evStep(){var e=cs.evid;var h='<h3>'+esc(e.q)+'</h3><div id="chk">';e.items.forEach(function(it,i){var ev=cs.evidence.filter(function(x){return x[0]===it[0]})[0];
+  h+='<label class="chk"><input type="checkbox" value="'+i+'"><span><b>Evidence '+it[0]+'.</b> '+esc(ev[1])+'</span></label><div id="ef'+i+'"></div>'});
+  return h+'</div><button class="go" onclick="checkEv()">Check</button><div id="evsum"></div><button class="go" id="cnext" disabled onclick="cstep++;renderC()">Next</button>'}
+function checkEv(){var all=true;document.querySelectorAll('#chk input').forEach(function(inp){var i=+inp.value;var it=cs.evid.items[i];var good=(inp.checked===it[1]);if(!good)all=false;
+  document.getElementById('ef'+i).innerHTML='<div class="fb '+(good?'ok':'bad')+'" role="status">'+(good?(it[1]?'Supports the claim. ':'Correctly left out. '):(it[1]?'You missed this one. ':'This one does not belong. '))+esc(it[2])+'</div>'});
+  tally(cs.lt,all);
+  document.getElementById('evsum').innerHTML=all?'<div class="fb ok" role="status"><b>All correct.</b></div>':'<div class="fb part" role="status">Some choices need another look. Change them and press Check again.</div>';
+  if(all)document.getElementById('cnext').disabled=false}
+home();
+</script></body></html>
