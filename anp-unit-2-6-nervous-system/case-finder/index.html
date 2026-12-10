@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nervous system case presentations</title>
+<meta name="description" content="A class page for a nervous system case-study presentation project. Students pick their period and group number to see their assigned case, guiding questions and links to reputable medical sources. It also shows each period's presentation order in large type for projecting, and a list of every case with its sources.">
+<style>
+/* VOICE: clear, friendly classroom handout; readable from the back row.
+   IDEA: a neuron signal path — each group is a node passing the signal down the line.
+   PICTURE: the lookup card itself, big case name, with a small axon strip behind it.
+   COLOUR and TYPE: warm paper, deep ink, myelin coral accent, teal support; Fraunces titles + Atkinson Hyperlegible.
+   LAYOUT: tabs on top; lookup first; order view is projector-sized; case list below. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#16151f);--card:light-dark(#fff,#211f2d);--ink:light-dark(#1d1b2e,#f2eee8);--mute:light-dark(#5d5a6e,#b4afc2);--line:light-dark(#e6ded2,#34314a);--coral:light-dark(#d9482b,#ff8a6b);--teal:light-dark(#156b74,#5cc6cf);--soft:light-dark(#fde6dc,#3a2520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--teal)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ink);color:var(--bg)}
+header .band{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;padding-block:28px 0}
+header h1{font-size:clamp(30px,4.5vw,48px)}
+header p{margin:6px 0 0;color:color-mix(in srgb,var(--bg) 75%,transparent)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;width:100%}
+nav a{padding:12px 18px;border-radius:12px 12px 0 0;color:var(--bg);text-decoration:none;font-weight:700;background:color-mix(in srgb,var(--bg) 12%,transparent)}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="band">
+  <div><h1>Nervous system case presentations</h1><p>Find your case, check when you present, and start your research.</p></div>
+  <nav><a href="#find">Find my case</a><a href="#order">Presentation order</a><a href="#cases">All cases &amp; sources</a></nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.pick{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:22px}
+.pick label{display:grid;gap:4px;font-weight:700;font-size:15px}
+.pick select{padding:8px 12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:150px}
+.hero{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,44px);overflow:hidden}
+.hero svg.axon{position:absolute;right:-20px;top:0;width:min(46%,420px);height:100%;opacity:.9;pointer-events:none}
+.hero .inner{position:relative;max-width:640px}
+.tag{display:inline-block;background:var(--soft);color:var(--coral);font-weight:700;border-radius:99px;padding:4px 12px;font-size:14px}
+.hero h2{font-size:clamp(32px,5vw,52px);margin:12px 0 10px}
+.when{font-size:19px;margin:0 0 18px}
+.when b{color:var(--coral)}
+.qs{margin:4px 0 16px;font-size:20px}
+.src{display:flex;flex-wrap:wrap;gap:10px}
+.src a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--teal);text-decoration:none;font-weight:700;background:var(--bg)}
+.src a:hover{background:var(--teal);color:var(--bg)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+.empty{color:var(--mute);font-size:19px}
+@media(max-width:600px){.hero svg.axon{display:none}}
+</style>
+<main>
+<section id="v-find" class="view band">
+  <div class="pick">
+    <label>Period<select id="fp"></select></label>
+    <label>Group number<select id="fg"></select></label>
+  </div>
+  <div class="hero" id="result"><p class="empty">Choose your period and group to see your case.</p></div>
+</section>
+
+<style>
+.ptabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.ptabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 20px;font-weight:700}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ord h2{font-size:clamp(34px,5vw,52px);margin-bottom:6px}
+.ord h3{font-size:24px;margin:26px 0 10px;color:var(--teal)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.slot{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.slot .n{font-family:Georgia,serif;font-weight:800;font-size:34px;color:var(--coral);text-align:right}
+.slot .g{font-weight:700;font-size:22px}.slot .c{color:var(--mute);font-size:17px}
+.slot.open{border-style:dashed;background:transparent}.slot.open .g{color:var(--mute)}
+.waiting{margin-top:22px;padding:16px 20px;border-radius:14px;background:var(--soft)}
+.waiting b{color:var(--coral)}
+</style>
+<section id="v-order" class="view band ord">
+  <div class="ptabs" id="ot"></div>
+  <div id="ob"></div>
+</section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.case{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px}
+.gh{grid-column:1/-1;font-size:26px;color:var(--teal);margin:18px 0 0}
+.case h3{font-size:22px;margin-bottom:4px}.case .num{color:var(--coral);font-weight:700;font-size:14px}
+.case p{margin:6px 0 12px;color:var(--mute);font-size:16px}
+.case .src a{min-height:40px;padding:6px 10px;font-size:15px}
+</style>
+<section id="v-cases" class="view band">
+  <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:6px">All 43 cases and where to start</h2>
+  <p class="note" style="margin:0 0 20px">Each button opens a search for that topic on a trusted medical site. MedlinePlus (from the National Library of Medicine) is the best place to start.</p>
+  <div class="cases" id="cl"></div>
+</section>
+</main>
+
+<script>
+{
+const C={"1": ["Multiple sclerosis", "multiple sclerosis", "What happens to the signal when myelin in the CNS is damaged?", "D"], "2": ["Parkinson's disease", "Parkinson's disease", "What happens when neurons that make dopamine are lost?", "D"], "3": ["Alzheimer's disease", "Alzheimer's disease", "How does the loss of neurons and their connections change memory?", "D"], "4": ["Epilepsy", "epilepsy", "What happens when many neurons fire at the same time?", "D"], "5": ["Amyotrophic lateral sclerosis (ALS)", "ALS amyotrophic lateral sclerosis", "What happens when motor neurons stop working?", "D"], "6": ["Guillain-Barre syndrome", "Guillain-Barre syndrome", "What happens when the peripheral nervous system's myelin is attacked?", "D"], "7": ["Cerebral palsy", "cerebral palsy", "How does early brain damage change movement and posture?", "D"], "8": ["Meningitis", "meningitis", "How does inflammation of the meninges threaten the brain?", "D"], "19": ["Myasthenia gravis", "myasthenia gravis", "What happens when the immune system attacks the receptors at the neuromuscular junction?", "D"], "20": ["Huntington's disease", "Huntington's disease", "What happens when neurons in parts of the brain slowly die?", "D"], "21": ["Bell's palsy", "Bell's palsy", "What happens when the nerve to the face is inflamed or damaged?", "D"], "22": ["Hydrocephalus", "hydrocephalus", "What happens when cerebrospinal fluid cannot drain?", "D"], "23": ["Shingles", "shingles", "How does a virus in sensory nerves cause pain and a rash?", "D"], "24": ["Diabetic neuropathy", "diabetic neuropathy", "Why does high blood sugar damage nerves in the feet and hands?", "D"], "25": ["Carpal tunnel syndrome", "carpal tunnel syndrome", "What happens to a nerve that is squeezed?", "D"], "26": ["Polio", "polio", "What happens when a virus destroys motor neurons?", "D"], "27": ["Spinal muscular atrophy", "spinal muscular atrophy", "What happens when motor neurons in the spinal cord are lost?", "D"], "28": ["Adrenoleukodystrophy (ALD)", "adrenoleukodystrophy", "Which step changes when myelin breaks down in the brain? (You saw this case in the Lorenzo's Oil video.)", "D"], "9": ["Concussion", "concussion", "What happens inside the brain when it moves inside the skull?", "I"], "10": ["Spinal cord injury", "spinal cord injury", "Which signals are blocked, and why does the level of the injury matter?", "I"], "11": ["Stroke", "stroke", "What happens to neurons when part of the brain loses its blood supply?", "I"], "43": ["Phineas Gage (frontal lobe injury)", "frontal lobe injury", "What changed for Phineas Gage after an iron rod damaged his frontal lobe? What does the frontal lobe do?", "I"], "12": ["Local anesthetic", "local anesthesia", "Which step of the action potential does it block?", "M"], "13": ["Botulinum toxin", "botulinum toxin botulism", "Which step of the neuromuscular junction does it block?", "M"], "14": ["Caffeine", "caffeine", "Which receptors does it block, and why do you feel more alert?", "M"], "15": ["Nicotine", "nicotine", "Which receptors does it act on, and why can it be addictive?", "M"], "16": ["Alcohol", "alcohol effects on the brain", "How does it change signaling in the brain?", "M"], "17": ["Antidepressant medicines (SSRIs)", "SSRIs antidepressants", "Which step of the synapse do they change?", "M"], "18": ["Opioid pain medicines", "opioids", "Which receptors do they bind, and why are they risky?", "M"], "34": ["Pufferfish toxin (tetrodotoxin)", "tetrodotoxin", "Which step of the action potential does it block?", "M"], "35": ["Cobra venom", "cobra venom neurotoxin", "Which receptors at the neuromuscular junction does it block?", "M"], "36": ["Organophosphate pesticides", "organophosphate poisoning", "Which enzyme do they block, and what builds up in the cleft?", "M"], "37": ["Tetanus", "tetanus", "Which signals does the toxin stop, and why do the muscles lock?", "M"], "38": ["Cocaine", "cocaine", "Which step of the synapse does it change, and why does the signal last longer?", "M"], "39": ["ADHD medicines", "ADHD medications stimulants", "Which step of the synapse do they change?", "M"], "40": ["L-dopa for Parkinson's disease", "levodopa", "How does this medicine help when the brain makes too little dopamine?", "M"], "41": ["Anxiety medicines (benzodiazepines)", "benzodiazepines", "How do they change the inhibitory signal?", "M"], "42": ["Congenital insensitivity to pain", "congenital insensitivity to pain", "Which channels do pain neurons need to fire an action potential?", "M"], "29": ["Noise-related hearing loss", "noise-induced hearing loss", "What happens to the hair cells in the cochlea after very loud sound?", "S"], "30": ["Glaucoma", "glaucoma", "What happens when pressure damages the optic nerve?", "S"], "31": ["Macular degeneration", "macular degeneration", "What happens when the center of the retina is damaged?", "S"], "32": ["Color blindness", "color blindness", "Which receptors in the retina work differently?", "S"], "33": ["Loss of smell", "loss of smell anosmia", "What happens when the smell receptors in the nose stop sending signals?", "S"]};
+const G=[["Disorders", [1, 2, 3, 4, 5, 6, 7, 8, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]], ["Injuries", [9, 10, 11, 43]], ["Drugs, medicines and toxins", [12, 13, 14, 15, 16, 17, 18, 34, 35, 36, 37, 38, 39, 40, 41, 42]], ["The senses", [29, 30, 31, 32, 33]]];
+const P={
+6:{groups:{1:14,2:9,3:27,4:34,5:12,6:11,7:3,8:33,9:42,10:19,13:40,14:16,16:41,20:32,26:8,67:4},
+   order:[26,1,67,13,4,2,14,8,10,16,6,3,7,5,9,20],tues:12},
+7:{groups:{11:33,12:18,15:4,17:27,18:null,19:7,21:34,22:2,43:43,68:38,69:3},
+   order:[null,null,null,null,null,null,null,null,null,null,null,null,null],tues:12}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const links=q=>[
+ ["MedlinePlus","https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&v%3Asources=medlineplus-bundle&query="+enc(q)],
+ ["Mayo Clinic","https://www.mayoclinic.org/search/search-results?q="+enc(q)],
+ ["Cleveland Clinic","https://my.clevelandclinic.org/search?q="+enc(q)],
+ ["PubMed (research)","https://pubmed.ncbi.nlm.nih.gov/?term="+enc(q)]
+].map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
+const cname=n=>n==null?"Not chosen yet":`Case ${n}: ${C[n][0]}`;
+
+/* find */
+const fp=document.getElementById('fp'),fg=document.getElementById('fg'),out=document.getElementById('result');
+fp.innerHTML='<option value="">Choose…</option>'+Object.keys(P).map(p=>`<option value="${p}">Period ${p}</option>`).join('');
+const fillG=()=>{const p=P[fp.value];fg.innerHTML='<option value="">Choose…</option>'+(p?Object.keys(p.groups).sort((a,b)=>a-b).map(g=>`<option value="${g}">Group ${g}</option>`).join(''):'');};
+const axon=`<svg class="axon" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--coral)" stop-opacity=".9"/><stop offset="1" stop-color="var(--coral)" stop-opacity=".55"/></linearGradient></defs><path d="M40 260 C120 200 160 120 260 110 S380 60 420 40" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round" opacity=".5"/>${[0,1,2,3].map(i=>{const x=95+i*72,y=226-i*44-(i>1?10:0);return `<ellipse cx="${x}" cy="${y}" rx="28" ry="15" transform="rotate(-32 ${x} ${y})" fill="url(#m)"/>`}).join('')}<circle cx="40" cy="262" r="30" fill="var(--teal)" opacity=".75"/><circle cx="40" cy="262" r="11" fill="var(--bg)"/></svg>`;
+const show=()=>{
+ const p=P[fp.value],g=fg.value;
+ try{localStorage.setItem('nsPick',JSON.stringify([fp.value,g]))}catch(e){}
+ if(!p||!g){out.innerHTML='<p class="empty">Choose your period and group to see your case.</p>';return}
+ const n=p.groups[g],i=p.order.findIndex(x=>String(x)===g);
+ const when=i<0?'<b>You haven\'t signed up for a presentation spot yet.</b> Sign up on the class sheet.':`You present <b>${i<p.tues?'Tuesday':'on another day (Tuesday is full)'}</b>, spot <b>#${i+1}</b>.`;
+ if(n==null){out.innerHTML=`${axon}<div class="inner"><span class="tag">Period ${fp.value} · Group ${esc(g)}</span><h2>No case chosen yet</h2><p class="when">${when}</p><p>See your teacher to pick your case.</p></div>`;return}
+ const c=C[n];
+ out.innerHTML=`${axon}<div class="inner"><span class="tag">Period ${fp.value} · Group ${esc(g)}</span><h2>Case ${n}: ${esc(c[0])}</h2><p class="when">${when}</p><strong>Your starting question</strong><p class="qs">${esc(c[2])}</p><p class="note" style="margin-top:-8px">Every case answers one big question: which step in the nervous system's signal changes, and what does the body do as a result?</p><div class="src">${links(c[1])}</div><p class="note">Use at least two of these sources and write down where each fact came from.</p></div>`;
+};
+fp.addEventListener('change',()=>{fillG();show()});fg.addEventListener('change',show);
+try{const s=JSON.parse(localStorage.getItem('nsPick')||'null');if(s&&P[s[0]]){fp.value=s[0];fillG();if(P[s[0]].groups.hasOwnProperty(s[1]))fg.value=s[1]}}catch(e){}
+show();
+
+/* order */
+const ot=document.getElementById('ot'),ob=document.getElementById('ob');let cur='6';
+const slot=(g,i,p)=>g==null?`<div class="slot open"><span class="n">${i+1}</span><div><div class="g">Open</div></div></div>`:`<div class="slot"><span class="n">${i+1}</span><div><div class="g">Group ${g}</div><div class="c">${esc(cname(p.groups[g]))}</div></div></div>`;
+const drawO=()=>{
+ ot.innerHTML=Object.keys(P).map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===cur}">Period ${p}</button>`).join('');
+ const p=P[cur],t=p.order.slice(0,p.tues),o=p.order.slice(p.tues);
+ const missing=Object.keys(p.groups).filter(g=>!p.order.some(x=>String(x)===g)).sort((a,b)=>a-b);
+ ob.innerHTML=`<h2>Period ${cur} presentation order</h2>
+ <h3>Tuesday</h3><div class="list">${t.map((g,i)=>slot(g,i,p)).join('')}</div>
+ ${o.length?`<h3>Another day</h3><div class="list">${o.map((g,i)=>slot(g,i+p.tues,p)).join('')}</div>`:''}
+ ${missing.length?`<div class="waiting"><b>Still need to sign up:</b> ${missing.map(g=>'Group '+g).join(', ')}</div>`:''}`;
+};
+ot.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;drawO()}});
+drawO();
+
+/* cases */
+document.getElementById('cl').innerHTML=G.map(([t,ns])=>`<h3 class="gh">${esc(t)}</h3>`+ns.map(n=>{const c=C[n];return `<article class="case"><div class="num">Case ${n}</div><h3>${esc(c[0])}</h3><p>${esc(c[2])}</p><div class="src">${links(c[1])}</div></article>`}).join('')).join('');
+
+/* routing */
+const route=()=>{const h=(location.hash||'#find').slice(1),v=['find','order','cases'].includes(h)?h:'find';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v)&&a.setAttribute('aria-current','page'));};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
