@@ -131,7 +131,7 @@ const show=()=>{
  try{localStorage.setItem('nsPick',JSON.stringify([fp.value,g]))}catch(e){}
  if(!p||!g){out.innerHTML='<p class="empty">Choose your period and group to see your case.</p>';return}
  const n=p.groups[g],i=p.order.findIndex(x=>String(x)===g);
- const when=i<0?'<b>You haven\'t signed up for a presentation spot yet.</b> Sign up on the class sheet.':`You present <b>${i<p.tues?'Tuesday':'on another day (Tuesday is full)'}</b>, spot <b>#${i+1}</b>.`;
+ const when=i<0?'<b>You haven\'t signed up for a presentation spot yet.</b> Sign up on the class sheet.':`You present <b>${i<p.tues?'Tuesday, Dec 15':'on Friday, Dec 18, in the first hour of your final exam period'}</b>, spot <b>#${i+1}</b>.`;
  if(n==null){out.innerHTML=`${axon}<div class="inner"><span class="tag">Period ${fp.value} · Group ${esc(g)}</span><h2>No case chosen yet</h2><p class="when">${when}</p><p>See your teacher to pick your case.</p></div>`;return}
  const c=C[n];
  out.innerHTML=`${axon}<div class="inner"><span class="tag">Period ${fp.value} · Group ${esc(g)}</span><h2>Case ${n}: ${esc(c[0])}</h2><p class="when">${when}</p><strong>Your starting question</strong><p class="qs">${esc(c[2])}</p><p class="note" style="margin-top:-8px">Every case answers one big question: which step in the nervous system's signal changes, and what does the body do as a result?</p><div class="src">${links(c[1])}</div><p class="note">Use at least two of these sources and write down where each fact came from.</p></div>`;
@@ -148,8 +148,8 @@ const drawO=()=>{
  const p=P[cur],t=p.order.slice(0,p.tues),o=p.order.slice(p.tues);
  const missing=Object.keys(p.groups).filter(g=>!p.order.some(x=>String(x)===g)).sort((a,b)=>a-b);
  ob.innerHTML=`<h2>Period ${cur} presentation order</h2>
- <h3>Tuesday</h3><div class="list">${t.map((g,i)=>slot(g,i,p)).join('')}</div>
- ${o.length?`<h3>Another day</h3><div class="list">${o.map((g,i)=>slot(g,i+p.tues,p)).join('')}</div>`:''}
+ <h3>Tuesday, Dec 15</h3><div class="list">${t.map((g,i)=>slot(g,i,p)).join('')}</div>
+ ${o.length?`<h3>Friday, Dec 18 (first hour of the final exam period)</h3><div class="list">${o.map((g,i)=>slot(g,i+p.tues,p)).join('')}</div>`:''}
  ${missing.length?`<div class="waiting"><b>Still need to sign up:</b> ${missing.map(g=>'Group '+g).join(', ')}</div>`:''}`;
 };
 ot.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.p;drawO()}});
